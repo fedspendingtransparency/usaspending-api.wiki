@@ -9,6 +9,10 @@
 ## /award_spending/award_type
 [https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665](https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665)
 
+## /federal_obligations/:id
+[https://gist.github.com/phroiland/79d905bc0dc24374fb7da91ba9825c9c]
+(https://gist.github.com/phroiland/79d905bc0dc24374fb7da91ba9825c9c)
+
 ## /financial_spending/object_class
 
 ## /financial_balances/agencies
