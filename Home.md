@@ -14,6 +14,8 @@
 (https://gist.github.com/phroiland/79d905bc0dc24374fb7da91ba9825c9c)
 
 ## /financial_spending/object_class
+[https://gist.github.com/russellbodine/287243c211ad59bebda701c8d9e0498f]
+(https://gist.github.com/russellbodine/287243c211ad59bebda701c8d9e0498f)
 
 ## /financial_balances/agencies
 [https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6](https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6)
