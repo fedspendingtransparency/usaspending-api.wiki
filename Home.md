@@ -4,8 +4,7 @@
 [https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a](https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a)
 
 ## /autocomplete/recipient
-[https://gist.github.com/nmonga91/7bcc271ab652bdeb24d3794877c900e6]
-(https://gist.github.com/nmonga91/7bcc271ab652bdeb24d3794877c900e6)
+https://gist.github.com/nmonga91/7bcc271ab652bdeb24d3794877c900e6
 
 ## /award_spending/recipient
 [https://gist.github.com/nmonga91/e85d076f057df2657f00191c10952911](https://gist.github.com/nmonga91/e85d076f057df2657f00191c10952911)
