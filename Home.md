@@ -12,6 +12,9 @@ https://gist.github.com/nmonga91/7bcc271ab652bdeb24d3794877c900e6
 ## /award_spending/award_type
 [https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665](https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665)
 
+## budget_authority/agencies/
+[https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902](https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902)
+
 ## /federal_obligations/:id
 https://gist.github.com/phroiland/79d905bc0dc24374fb7da91ba9825c9c
 
@@ -20,3 +23,4 @@ https://gist.github.com/russellbodine/287243c211ad59bebda701c8d9e0498f
 
 ## /financial_balances/agencies
 [https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6](https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6)
+
