@@ -12,7 +12,7 @@ https://gist.github.com/nmonga91/7bcc271ab652bdeb24d3794877c900e6
 ## /award_spending/award_type
 [https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665](https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665)
 
-## budget_authority/agencies/
+## /budget_authority/agencies/
 [https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902](https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902)
 
 ## /federal_obligations/:id
