@@ -6,6 +6,12 @@
 ## /autocomplete/recipient
 https://gist.github.com/nmonga91/7bcc271ab652bdeb24d3794877c900e6
 
+## /autocomplete/awarding_agency
+https://gist.github.com/nmonga91/d8056e93d2eb59e1a16fcf2a61c67873
+
+## /autocomplete/funding_agency
+https://gist.github.com/nmonga91/b4b27cc3e04e3a6a5e692a23168f6c84
+
 ## /award_spending/recipient
 [https://gist.github.com/nmonga91/e85d076f057df2657f00191c10952911](https://gist.github.com/nmonga91/e85d076f057df2657f00191c10952911)
 
