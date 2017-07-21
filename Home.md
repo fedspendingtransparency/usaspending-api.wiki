@@ -1,8 +1,7 @@
 # USASpending API Documentation
 
-## Available Endpoints
-| Endpoints     |
-| ------------- |
+| Available Endpoints |
+| ------------------- |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
 
 ## Toptier Agency Autocomplete
