@@ -1,6 +1,11 @@
 # USASpending API Documentation
 
-## Retrieve Toptier Agency names for the autocomplete text box
+## Available Endpoints
+| Endpoints     |
+| ------------- |
+| [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
+
+## Toptier Agency Autocomplete
 **Route:** `/api/v2/autocomplete/toptier_agency/`
 
 **Method:** `POST`
