@@ -39,7 +39,7 @@ https://gist.github.com/russellbodine/287243c211ad59bebda701c8d9e0498f
 ## /financial_balances/agencies
 [https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6](https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6)
 
-## references/agency/:id
+## /references/agency/:id
 [https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a](https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a)
 
 ## /references/toptier_agency
