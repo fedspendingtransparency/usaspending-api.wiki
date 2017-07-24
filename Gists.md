@@ -1,8 +1,5 @@
 # Agency Page Endpoints
 
-## /agency/:id
-[https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a](https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a)
-
 ## /autocomplete/awarding_agency
 https://gist.github.com/nmonga91/d8056e93d2eb59e1a16fcf2a61c67873
 
@@ -41,6 +38,9 @@ https://gist.github.com/russellbodine/287243c211ad59bebda701c8d9e0498f
 
 ## /financial_balances/agencies
 [https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6](https://gist.github.com/bsweger/91d85b7f4ef1fb9c4f0a54c541ef5da6)
+
+## references/agency/:id
+[https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a](https://gist.github.com/russellbodine/09dc80f4aacf2ff988a8d01faa8baf2a)
 
 ## /references/toptier_agency
 [https://gist.github.com/russellbodine/7fd4d1a58d36eea09c79fcc2f81153a5](https://gist.github.com/russellbodine/7fd4d1a58d36eea09c79fcc2f81153a5)
