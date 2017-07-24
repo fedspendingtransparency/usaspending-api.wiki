@@ -30,6 +30,9 @@ https://gist.github.com/nmonga91/7ffea0d8c44bc4d1820e09e0bab92aba
 ## /budget_authority/agencies/
 [https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902](https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902)
 
+## /federal_accounts/object_class/:federal_account_id
+https://gist.github.com/russellbodine/d038d8f62b58fda053dffe3e3a36aba8
+
 ## /federal_obligations/:id
 https://gist.github.com/phroiland/79d905bc0dc24374fb7da91ba9825c9c
 
