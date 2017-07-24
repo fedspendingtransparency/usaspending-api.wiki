@@ -33,11 +33,11 @@ This route sends a request to the backend to retrieve all toptier agencies and r
         'agency_name': 'tta_name', 
         'active_fy': '2017', 
         'active_fq': '2',
-        'outlay_amount': '2.00', 
-        'obligated_amount': '2.00',
-        'budget_authority_amount': '2.00',
-        'current_total_budget_authority_amount': '3860000000.00'
-        'percentage_of_total_budget_authority': '1.21231'
+        'outlay_amount': 2.00, 
+        'obligated_amount': 2.00,
+        'budget_authority_amount': 2.00,
+        'current_total_budget_authority_amount': 3860000000.00,
+        'percentage_of_total_budget_authority': 1.21231
       },
       ...
     ]
