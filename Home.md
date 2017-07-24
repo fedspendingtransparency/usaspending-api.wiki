@@ -48,6 +48,6 @@ Possible HTTP Status Codes:
 
 ```
 {
-  "message": "Sample error message"
+  "detail": "Sample error message"
 }
 ```
