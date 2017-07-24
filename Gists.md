@@ -12,6 +12,9 @@ https://gist.github.com/russellbodine/a56f9cfc570c6e96ee09a3b9c24f2ad4
 ## /autocomplete/funding_agency
 https://gist.github.com/nmonga91/b4b27cc3e04e3a6a5e692a23168f6c84
 
+## /autocomplete/naics
+https://gist.github.com/russellbodine/3c7cd4652db732331ec006bcfbb2c30d
+
 ## /autocomplete/psc
 https://gist.github.com/russellbodine/ad2b6675c57a2a663dc3817f24ad20c2
 
