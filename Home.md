@@ -5,6 +5,8 @@
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
 
+# Endpoints
+
 ## Toptier Agencies
 **Route:** `/api/v2/references/toptier_agencies/`
 
@@ -56,17 +58,6 @@ This route sends a request to the backend to retrieve all toptier agencies and r
 * `current_total_budget_authority_amount`: Govenment total budget authority for the respective fiscal year
 * `percentage_of_total_budget_authority`: budget_authority_amount / currnet_total_budget_amount
 
-### Errors
-Possible HTTP Status Codes:
-* 400 : Missing parameters
-* 500 : All other errors
-
-```
-{
-  "detail": "Sample error message"
-}
-```
-
 ## Toptier Agency Autocomplete
 **Route:** `/api/v2/autocomplete/toptier_agency/`
 
@@ -104,7 +95,9 @@ This route sends a request to the backend to retrieve toptier agency names match
 }
 ```
 
-### Errors
+# Error Handling
+
+## API Response Errors
 Possible HTTP Status Codes:
 * 400 : Missing parameters or limit is not a valid, positive integer
 * 500 : All other errors
