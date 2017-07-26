@@ -283,15 +283,14 @@ Possible HTTP Status Codes:
   "detail": "Sample error message"
 }
 ```
-**Retrieve Parent and Recipient DUNS for the autocomplete text box**
-
+## Recipient Autocomplete
 **Route:** `/api/v2/autocomplete/recipient`
 
 **Method:** `POST`
 
 This route sends a request to the backend to retrieve Parent and Recipient DUNS matching the search text in order of similarity.
 
-## Request Example
+### Request Example
 ```
 {
 	"search_text": "booz",
