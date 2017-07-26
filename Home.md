@@ -8,6 +8,7 @@
 | [/api/v2/autocomplete/naics/](#naics-autocomplete) |
 | [/api/v2/autocomplete/psc/](#psc-autocomplete) |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
+| [/api/v2/federal_accounts/object_class/:federal_account_id] (#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 
@@ -378,5 +379,38 @@ Possible HTTP Status Codes:
 ```
 {
   "detail": "Sample error message"
+}
+```
+
+## Federal Account Object Class
+**Route:** `/api/v2/federal_accounts/object_class/:federal_account_id`
+
+**Method:** `GET`
+
+This route sends a request to the backend to retrieve relevent Object Classes for the specified Federal Account
+
+### Response (JSON)
+
+```
+{
+  "results":
+  [
+    {
+      "major_object_class_name": "Personnel compensation and benefits",
+      "object_class_names": ["Full-time permanent", "Other than full-time permanent", ...]
+    },
+    ...
+  ]
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters
+* 500 : All other errors
+
+```
+{
+  "message": "Sample error message"
 }
 ```
