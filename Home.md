@@ -189,6 +189,258 @@ This route sends a request to the backend to retrieve funding agencies matching 
 }
 ```
 
+## NAICS Autocomplete
+**Route:** `/api/v2/autocomplete/naics/`
+
+**Method:** `POST`
+
+This route sends a request to the backend to retrieve award IDs matching the specified search text.
+
+### Request example
+
+```
+{
+	"search_text": "OFFICE ADMINISTRATIVE SER",
+	"limit": 10
+}
+```
+
+### Request Parameters Description
+
+* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
+* `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
+
+### Response (JSON)
+
+```
+{
+	"results": [
+		{
+			"naics": "561110",
+			"naics_decription": "OFFICE ADMINISTRATIVE SERVICES"
+		},
+		....
+		
+	],
+	
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+## PSC Autocomplete
+**Route:** `/api/v2/autocomplete/psc/`
+
+**Method:** `POST`
+
+This route sends a request to the backend to retrieve award IDs matching the specified search text.
+
+### Request example
+
+```
+{
+	"search_text": "561",
+	"limit": 10
+}
+```
+
+### Request Parameters Description
+
+* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
+* `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
+
+### Response (JSON)
+
+```
+{
+	"results": [
+		{
+			"product_or_service_code": "561110",
+		},
+		....
+		
+	],
+	
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+**Retrieve Parent and Recipient DUNS for the autocomplete text box**
+
+**Route:** `/api/v2/autocomplete/recipient`
+
+**Method:** `POST`
+
+This route sends a request to the backend to retrieve Parent and Recipient DUNS matching the search text in order of similarity.
+
+## Request Example
+```
+{
+	"search_text": "booz",
+	"limit": 10
+}
+```
+### Query Parameters Description
+
+**search_text** - `required` - a string that contains the search term(s) or DUNS number on which to search.
+
+**limit** - `optional` - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
+
+### Request example
+**`Searching on a string of text`**
+```
+{
+    "search_text": "booz"
+}
+```
+### Response (JSON)
+
+HTTP Status Code: 200
+```
+{
+    "results": {
+        "parent_recipient": [
+            [
+                {
+                    "legal_entity_id": 106024,
+                    "recipient_name": "BOOZ ALLEN HAMILTON HOLDING CORPORATION",
+                    "parent_recipient_unique_id": "964725688"
+                }
+            ]
+        ],
+        "recipient": [
+            [
+                {
+                    "legal_entity_id": 64703,
+                    "recipient_name": "BOOZ ALLEN HAMILTON INC.",
+                    "recipient_unique_id": "077368509",
+                    "parent_recipient_unique_id": "964725688"
+                },
+                {
+                    "legal_entity_id": 367781,
+                    "recipient_name": "BOOZ ALLEN HAMILTON INC.",
+                    "recipient_unique_id": "004679015",
+                    "parent_recipient_unique_id": null
+                },
+                {
+                    "legal_entity_id": 91060,
+                    "recipient_name": "BOOZ ALLEN HAMILTON INC.",
+                    "recipient_unique_id": "831527965",
+                    "parent_recipient_unique_id": null
+                },
+                {
+                    "legal_entity_id": 875,
+                    "recipient_name": "BOOZ ALLEN HAMILTON INC.",
+                    "recipient_unique_id": "006928857",
+                    "parent_recipient_unique_id": null
+                },
+                {
+                    "legal_entity_id": 1386,
+                    "recipient_name": "BOOZ ALLEN HAMILTON ENGINEERING SERVICES LLC",
+                    "recipient_unique_id": "075916762",
+                    "parent_recipient_unique_id": null
+                },
+                {
+                    "legal_entity_id": 303117,
+                    "recipient_name": "BOOZ ALLEN HAMILTON INC.",
+                    "recipient_unique_id": "085631448",
+                    "parent_recipient_unique_id": null
+                }
+            ]
+        ]
+    }
+}
+```
+### Request example
+**`Searching on a specific DUNS number`**
+```
+{
+  "search_text": "004679015"
+}
+```
+### Response (JSON)
+
+HTTP Status Code: 200
+```
+{
+    "results": {
+        "parent_recipient": [
+            []
+        ],
+        "recipient": [
+            [
+                {
+                    "legal_entity_id": 367781,
+                    "recipient_name": "BOOZ ALLEN HAMILTON INC.",
+                    "recipient_unique_id": "004679015",
+                    "parent_recipient_unique_id": null
+                }
+            ]
+        ]
+    }
+}
+```
+### Request example
+**`Searching on a specific Parent DUNS number`**
+```
+{
+  "search_text": "964725688"
+}
+```
+### Response (JSON)
+
+HTTP Status Code: 200
+```
+{
+    "results": {
+        "parent_recipient": [
+            [
+                {
+                    "legal_entity_id": 106024,
+                    "recipient_name": "BOOZ ALLEN HAMILTON HOLDING CORPORATION",
+                    "parent_recipient_unique_id": "964725688"
+                }
+            ]
+        ],
+        "recipient": [
+            []
+        ]
+    }
+}
+```
+### Errors
+Possible HTTP Status Codes:
+
+- 400 : Missing parameters 
+
+- 500 : All other errors
+
+### Response (JSON)
+**Sample Error**
+```
+{
+    "details": "Missing one or more required request parameters: search_text"
+}
+```
+
 ## Toptier Agencies
 **Route:** `/api/v2/references/toptier_agencies/`
 
@@ -278,101 +530,6 @@ This route sends a request to the backend to retrieve toptier agency names match
 ```
 
 ## API Response Errors
-Possible HTTP Status Codes:
-* 400 : Missing parameters or limit is not a valid, positive integer
-* 500 : All other errors
-
-```
-{
-  "detail": "Sample error message"
-}
-```
-
-## PSC Autocomplete
-**Route:** `/api/v2/autocomplete/psc/`
-
-**Method:** `POST`
-
-This route sends a request to the backend to retrieve award IDs matching the specified search text.
-
-### Request example
-
-```
-{
-	"search_text": "561",
-	"limit": 10
-}
-```
-
-### Request Parameters Description
-
-* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
-* `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
-
-### Response (JSON)
-
-```
-{
-	"results": [
-		{
-			"product_or_service_code": "561110",
-		},
-		....
-		
-	],
-	
-}
-```
-
-### Errors
-Possible HTTP Status Codes:
-* 400 : Missing parameters or limit is not a valid, positive integer
-* 500 : All other errors
-
-```
-{
-  "detail": "Sample error message"
-}
-```
-
-## NAICS Autocomplete
-**Route:** `/api/v2/autocomplete/naics/`
-
-**Method:** `POST`
-
-This route sends a request to the backend to retrieve award IDs matching the specified search text.
-
-### Request example
-
-```
-{
-	"search_text": "OFFICE ADMINISTRATIVE SER",
-	"limit": 10
-}
-```
-
-### Request Parameters Description
-
-* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
-* `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
-
-### Response (JSON)
-
-```
-{
-	"results": [
-		{
-			"naics": "561110",
-			"naics_decription": "OFFICE ADMINISTRATIVE SERVICES"
-		},
-		....
-		
-	],
-	
-}
-```
-
-### Errors
 Possible HTTP Status Codes:
 * 400 : Missing parameters or limit is not a valid, positive integer
 * 500 : All other errors
