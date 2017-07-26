@@ -22,7 +22,7 @@ https://gist.github.com/phroiland/bef81a8feec5a88a234d96f1c7d0d687
 https://gist.github.com/nmonga91/7ffea0d8c44bc4d1820e09e0bab92aba
 
 ## /award_spending/recipient
-[https://gist.github.com/nmonga91/e85d076f057df2657f00191c10952911](https://gist.github.com/nmonga91/e85d076f057df2657f00191c10952911)
+https://gist.github.com/phroiland/320c341249c9221b2f758394f68263ee
 
 ## /award_spending/award_type
 [https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665](https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665)
