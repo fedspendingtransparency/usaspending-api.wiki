@@ -4,10 +4,10 @@
 | ------------------- |
 | [/api/v2/autocomplete/awarding_agency/](#awarding-agency-autocomplete) |
 | [/api/v2/autocomplete/cfda/](#cfda-autocomplete) |
-| [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/autocomplete/funding_agency/](#funding-agency-autocomplete) |
-| [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
+| [/api/v2/financial_balances/agencies/](#financial-balances) |
+| [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
