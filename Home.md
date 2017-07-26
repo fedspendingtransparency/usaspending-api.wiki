@@ -8,7 +8,7 @@
 | [/api/v2/autocomplete/naics/](#naics-autocomplete) |
 | [/api/v2/autocomplete/psc/](#psc-autocomplete) |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
-| [/api/v2/federal_accounts/object_class/:federal_account_id] (#federal-accounts-object-class) |
+| [/api/v2/federal_accounts/object_class/] (#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 
