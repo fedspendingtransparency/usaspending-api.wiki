@@ -382,7 +382,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## Federal Account Object Class
+## Federal Accounts Object Class
 **Route:** `/api/v2/federal_accounts/object_class/:federal_account_id`
 
 **Method:** `GET`
