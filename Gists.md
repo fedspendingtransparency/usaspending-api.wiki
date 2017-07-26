@@ -24,8 +24,8 @@ https://gist.github.com/nmonga91/7ffea0d8c44bc4d1820e09e0bab92aba
 ## /award_spending/recipient
 https://gist.github.com/phroiland/320c341249c9221b2f758394f68263ee
 
-## /award_spending/award_type
-[https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665](https://gist.github.com/nmonga91/fbc8c26739b66c3136ac4184fed6e665)
+## /award_spending/award_category
+https://gist.github.com/phroiland/7aae6466260f8dcae9d426b211d71b12
 
 ## /budget_authority/agencies/
 [https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902](https://gist.github.com/catherinedevlin/a65347b8526f44ce6d2ece5607f80902)
