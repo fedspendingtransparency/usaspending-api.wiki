@@ -5,7 +5,7 @@
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
 
-# Endpoints
+All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
 ## Toptier Agencies
 **Route:** `/api/v2/references/toptier_agencies/`
@@ -94,8 +94,6 @@ This route sends a request to the backend to retrieve toptier agency names match
 	}
 }
 ```
-
-# Error Handling
 
 ## API Response Errors
 Possible HTTP Status Codes:
