@@ -5,7 +5,7 @@
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
 
-All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
+**Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
 ## Toptier Agencies
 **Route:** `/api/v2/references/toptier_agencies/`
