@@ -16,7 +16,7 @@ https://gist.github.com/russellbodine/3c7cd4652db732331ec006bcfbb2c30d
 https://gist.github.com/russellbodine/ad2b6675c57a2a663dc3817f24ad20c2
 
 ## /autocomplete/recipient
-https://gist.github.com/nmonga91/7bcc271ab652bdeb24d3794877c900e6
+https://gist.github.com/phroiland/bef81a8feec5a88a234d96f1c7d0d687
 
 ## /autocomplete/toptier_agency
 https://gist.github.com/nmonga91/7ffea0d8c44bc4d1820e09e0bab92aba
