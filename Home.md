@@ -15,7 +15,7 @@
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
-## Awarding Agency Autocomplete
+## [Awarding Agency Autocomplete](#usaspending-api-documentation)
 **Route:** `/api/v2/autocomplete/awarding_agency/`
 
 **Method:** `POST`
@@ -63,7 +63,7 @@ This route sends a request to the backend to retrieve awarding agencies matching
 	}
 }
 ```
-## CFDA Autocomplete
+## [CFDA Autocomplete](#usaspending-api-documentation)
 **Route:** `/api/v2/autocomplete/cfda/`
 
 **Method:** `POST`
@@ -112,7 +112,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## Funding Agency Autocomplete
+## [Funding Agency Autocomplete](#usaspending-api-documentation)
 **Route:** `/api/v2/autocomplete/funding_agency/`
 
 **Method:** `POST`
@@ -161,7 +161,7 @@ This route sends a request to the backend to retrieve funding agencies matching 
 }
 ```
 
-## NAICS Autocomplete
+## [NAICS Autocomplete](#usaspending-api-documentation)
 **Route:** `/api/v2/autocomplete/naics/`
 
 **Method:** `POST`
@@ -209,7 +209,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## PSC Autocomplete
+## [PSC Autocomplete](#usaspending-api-documentation)
 **Route:** `/api/v2/autocomplete/psc/`
 
 **Method:** `POST`
@@ -256,7 +256,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## Recipient Autocomplete
+## [Recipient Autocomplete](#usaspending-api-documentation)
 **Route:** `/api/v2/autocomplete/recipient`
 
 **Method:** `POST`
@@ -406,7 +406,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## Toptier Agency Autocomplete
+## [Toptier Agency Autocomplete](#usaspending-api-documentation)
 **Route:** `/api/v2/autocomplete/toptier_agency/`
 
 **Method:** `POST`
@@ -454,7 +454,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## Federal Accounts Object Class
+## [Federal Accounts Object Class](#usaspending-api-documentation)
 **Route:** `/api/v2/federal_accounts/object_class/:federal_account_id`
 
 **Method:** `GET`
@@ -487,7 +487,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## Financial Balances
+## [Financial Balances](#usaspending-api-documentation)
 **Route:** `/api/v2/financial_balances/agencies`
 
 **Method:** `GET`
@@ -515,7 +515,7 @@ This route retrieves financial balance information by funding agency and fiscal 
 ]
 ```
 
-## Toptier Agencies
+## [Toptier Agencies](#usaspending-api-documentation)
 **Route:** `/api/v2/references/toptier_agencies/`
 
 **Method:** `GET`
