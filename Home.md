@@ -405,7 +405,9 @@ Possible HTTP Status Codes:
     "details": "Missing one or more required request parameters: search_text"
 }
 ```
-###############################################################################################################
+##
+##
+##
 ## Financial Balances
 **Route:** `/api/v2/financial_balances/agencies`
 
