@@ -5,6 +5,8 @@
 | [/api/v2/autocomplete/awarding_agency/](#awarding-agency-autocomplete) |
 | [/api/v2/autocomplete/cfda/](#cfda-autocomplete) |
 | [/api/v2/autocomplete/funding_agency/](#funding-agency-autocomplete) |
+| [/api/v2/autocomplete/naics/](#naics-autocomplete) |
+| [/api/v2/autocomplete/psc/](#psc-autocomplete) |
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
@@ -59,7 +61,7 @@ This route sends a request to the backend to retrieve awarding agencies matching
 	}
 }
 ```
-## Retrieve CFDA for the CFDA autocomplete text box
+## CFDA Autocomplete
 **Route:** `/api/v2/autocomplete/cfda/`
 
 **Method:** `POST`
@@ -274,6 +276,101 @@ This route sends a request to the backend to retrieve toptier agency names match
 ```
 
 ## API Response Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+## PSC Autocomplete
+**Route:** `/api/v2/autocomplete/psc/`
+
+**Method:** `POST`
+
+This route sends a request to the backend to retrieve award IDs matching the specified search text.
+
+### Request example
+
+```
+{
+	"search_text": "561",
+	"limit": 10
+}
+```
+
+### Request Parameters Description
+
+* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
+* `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
+
+### Response (JSON)
+
+```
+{
+	"results": [
+		{
+			"product_or_service_code": "561110",
+		},
+		....
+		
+	],
+	
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+## NAICS Autocomplete
+**Route:** `/api/v2/autocomplete/naics/`
+
+**Method:** `POST`
+
+This route sends a request to the backend to retrieve award IDs matching the specified search text.
+
+### Request example
+
+```
+{
+	"search_text": "OFFICE ADMINISTRATIVE SER",
+	"limit": 10
+}
+```
+
+### Request Parameters Description
+
+* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
+* `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
+
+### Response (JSON)
+
+```
+{
+	"results": [
+		{
+			"naics": "561110",
+			"naics_decription": "OFFICE ADMINISTRATIVE SERVICES"
+		},
+		....
+		
+	],
+	
+}
+```
+
+### Errors
 Possible HTTP Status Codes:
 * 400 : Missing parameters or limit is not a valid, positive integer
 * 500 : All other errors
