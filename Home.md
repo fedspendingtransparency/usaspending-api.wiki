@@ -330,38 +330,32 @@ HTTP Status Code: 200
                 {
                     "legal_entity_id": 64703,
                     "recipient_name": "BOOZ ALLEN HAMILTON INC.",
-                    "recipient_unique_id": "077368509",
-                    "parent_recipient_unique_id": "964725688"
+                    "recipient_unique_id": "077368509"
                 },
                 {
                     "legal_entity_id": 367781,
                     "recipient_name": "BOOZ ALLEN HAMILTON INC.",
-                    "recipient_unique_id": "004679015",
-                    "parent_recipient_unique_id": null
+                    "recipient_unique_id": "004679015"
                 },
                 {
                     "legal_entity_id": 91060,
                     "recipient_name": "BOOZ ALLEN HAMILTON INC.",
-                    "recipient_unique_id": "831527965",
-                    "parent_recipient_unique_id": null
+                    "recipient_unique_id": "831527965"
                 },
                 {
                     "legal_entity_id": 875,
                     "recipient_name": "BOOZ ALLEN HAMILTON INC.",
-                    "recipient_unique_id": "006928857",
-                    "parent_recipient_unique_id": null
+                    "recipient_unique_id": "006928857"
                 },
                 {
                     "legal_entity_id": 1386,
                     "recipient_name": "BOOZ ALLEN HAMILTON ENGINEERING SERVICES LLC",
-                    "recipient_unique_id": "075916762",
-                    "parent_recipient_unique_id": null
+                    "recipient_unique_id": "075916762"
                 },
                 {
                     "legal_entity_id": 303117,
                     "recipient_name": "BOOZ ALLEN HAMILTON INC.",
-                    "recipient_unique_id": "085631448",
-                    "parent_recipient_unique_id": null
+                    "recipient_unique_id": "085631448"
                 }
             ]
         ]
@@ -389,8 +383,7 @@ HTTP Status Code: 200
                 {
                     "legal_entity_id": 367781,
                     "recipient_name": "BOOZ ALLEN HAMILTON INC.",
-                    "recipient_unique_id": "004679015",
-                    "parent_recipient_unique_id": null
+                    "recipient_unique_id": "004679015"
                 }
             ]
         ]
