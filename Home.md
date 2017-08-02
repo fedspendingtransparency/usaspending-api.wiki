@@ -893,6 +893,7 @@ This route sends a request to the backend to retrieve all toptier agencies and r
     "results": [
       {
         'agency_id': 4,
+        'abbreviation': 'tta_abrev',
         'agency_name': 'tta_name', 
         'active_fy': '2017', 
         'active_fq': '2',
@@ -910,6 +911,7 @@ This route sends a request to the backend to retrieve all toptier agencies and r
 ### Response Attributes Description
 
 * `agency_id`: Agency ID. Used as a reference for other endpoints for agency related lookups.
+* `abbreviation`: The agency's acronym 
 * `agency_name`: Agency name
 * `active_fy`: most recent fiscal year data is provided for that agency 
 * `active_fq`: most recent fiscal quarter data is provided for that agency 
