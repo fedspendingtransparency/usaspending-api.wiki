@@ -11,6 +11,7 @@
 | [/api/v2/autocomplete/toptier_agency/](#toptier-agency-autocomplete) |
 | [/api/v2/award_spending/award_category/](#award-spending-award-category) |
 | [/api/v2/award_spending/recipient/](#award-spending-recipient) |
+| [/api/v2/awards/last_updated/](#awards-last-updated) |
 | [/api/v2/federal_accounts/object_class/:federal_account_id](#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
@@ -804,6 +805,34 @@ Possible HTTP Status Codes:
 ```
 {
     "message": "Missing required query parameters: fiscal_year & awarding_agency_id"
+}
+```
+
+## Awards Last Updated
+**Route:** `/api/v2/awards/last_updated/`
+
+**Method:** `GET`
+
+This route sends a request to the backend to retrieve the last updated date for the Award data.
+
+### Response (JSON)
+
+```
+{
+  "last_updated": "08/01/2017"
+}
+```
+
+`last_updated` will be an empty string if there is no Award data available to check against.
+
+
+### Errors
+Possible HTTP Status Codes:
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
 }
 ```
 
