@@ -18,8 +18,8 @@
 | [/api/v2/search/spending-over-time/](#spending-over-time) |
 | [/api/v2/search/spending-by-category/](#spending-by-category) |
 | [/api/v2/search/spending-by-geography/](#spending-by-geography) |
-| [/api/v2/search/spending-by-award/](#spending-by-award) |
-| [/api/v2/search/spending-by-award-count/](#spending-by-award-count) |
+| [/api/v2/search/spending-by-award-type/](#spending-by-award-type) |
+| [/api/v2/search/spending-by-award-type-count/](#spending-by-award-type-count) |
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
@@ -1238,8 +1238,8 @@ Possible HTTP Status Codes:
 ### Other Search Filters
 https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
 
-## [Spending by Award](#spending-by-award)
-**Route:** `/api/v2/search/spending_by_award/`
+## [Spending by Award Type](#spending-by-award-type)
+**Route:** `/api/v2/search/spending_by_award_type/`
 
 **Method:** `POST`
 
@@ -1483,8 +1483,8 @@ Possible HTTP Status Codes:
 ### Other Search Filters
 https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
 
-## [Spending by Award Count](#spending-by-award-count)
-**Route:** `/api/v2/search/spending_by_award_count/`
+## [Spending by Award Type Count](#spending-by-award-type-count)
+**Route:** `/api/v2/search/spending_by_award_type_count/`
 
 **Method:** `POST`
 
