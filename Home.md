@@ -18,8 +18,8 @@
 | [/api/v2/search/spending-over-time/](#spending-over-time) |
 | [/api/v2/search/spending-by-category/](#spending-by-category) |
 | [/api/v2/search/spending-by-geography/](#spending-by-geography) |
-| [/api/v2/search/spending-by-award-type/](#spending-by-award-type) |
-| [/api/v2/search/spending-by-award-type-count/](#spending-by-award-type-count) |
+| [/api/v2/search/spending-by-award/](#spending-by-award) |
+| [/api/v2/search/spending-by-award-count/](#spending-by-award-count) |
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
@@ -955,7 +955,7 @@ This route sends a request to the backend to retrieve all toptier agencies and r
 * `current_total_budget_authority_amount`: Govenment total budget authority for the respective fiscal year
 * `percentage_of_total_budget_authority`: budget_authority_amount / currnet_total_budget_amount
 
-## [Spending-over-Time](#spending-over-time)
+## [Spending over Time](#spending-over-time)
 **Route:** `/api/v2/search/spending_over_time/`
 
 **Method:** `POST`
@@ -1022,7 +1022,7 @@ Possible HTTP Status Codes:
 ### Other Search Filters
 https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
 
-## [Spending-by-Category](#spending-by-time)
+## [Spending by Category](#spending-by-time)
 **Route:** `/api/v2/search/spending_by_category/`
 
 **Method:** `POST`
@@ -1151,7 +1151,7 @@ Possible HTTP Status Codes:
 ### Other Search Filters
 https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
 
-## [Spending-by-Geography](#spending-by-geography)
+## [Spending by Geography](#spending-by-geography)
 **Route:** `/api/v2/search/spending_by_geography/`
 
 **Method:** `POST`
@@ -1238,7 +1238,7 @@ Possible HTTP Status Codes:
 ### Other Search Filters
 https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
 
-## [Spending-by-Award](#spending-by-award)
+## [Spending by Award](#spending-by-award)
 **Route:** `/api/v2/search/spending_by_award/`
 
 **Method:** `POST`
@@ -1483,7 +1483,7 @@ Possible HTTP Status Codes:
 ### Other Search Filters
 https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
 
-## [Spending-by-Award-Count](#spending-by-award-count)
+## [Spending by Award Count](#spending-by-award-count)
 **Route:** `/api/v2/search/spending_by_award_count/`
 
 **Method:** `POST`
