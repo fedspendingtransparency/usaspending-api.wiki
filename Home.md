@@ -15,6 +15,11 @@
 | [/api/v2/federal_accounts/object_class/:federal_account_id](#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
+| [/api/v2/search/spending-over-time](#spending-over-time) |
+| [/api/v2/search/spending-by-category](#spending-by-category) |
+| [/api/v2/search/spending-by-geography](#spending-by-geography) |
+| [/api/v2/search/spending-by-award-type](#spending-by-award-type) |
+| [/api/v2/search/spending-by-award-type-count](#spending-by-award-type-count) |
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
@@ -949,3 +954,617 @@ This route sends a request to the backend to retrieve all toptier agencies and r
 * `budget_authority_amount`: Agency total budget authority
 * `current_total_budget_authority_amount`: Govenment total budget authority for the respective fiscal year
 * `percentage_of_total_budget_authority`: budget_authority_amount / currnet_total_budget_amount
+
+## [Spending-over-Time](#spending-over-time)
+**Route:** `/api/v2/search/spending_over_time/`
+
+**Method:** `POST`
+
+This route takes award filters, and returns spending by time.  The amount of time is denoted by the "group" value.
+
+### Request
+group: how the data is broken up.  ex: `"quarter", "fiscal_year", "month"`
+
+filter: how the awards are filtered.  The filter object is defined here.
+
+https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+
+```
+{
+	"group": "quarter",
+	"filters": {
+	    "award_type_codes": ["A", "B", "03"],
+	    "award_ids": [1, 2, 3],
+	    "award_amounts": [
+		      {
+			"lower_bound": 1000000.00,
+			"upper_bound": 25000000.00
+		      },
+		      {
+			"upper_bound": 1000000.00
+		      },
+		      {
+			"lower_bound": 500000000.00
+		      }
+    	     ],
+	}
+}
+```
+
+
+### Response (JSON)
+
+```
+{
+	"group": "quarter"
+	"results": [
+		{
+			"time_period": {"fiscal_year": "2017", "quarter": "3"},
+      			"aggregated_amount": "200000000"
+		},
+		....
+		
+	]
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+### Other Search Filters
+https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
+
+## [Spending-by-Category](#spending-by-time)
+**Route:** `/api/v2/search/spending_by_category/`
+
+**Method:** `POST`
+
+This route takes award filters, and returns spending by the defined category/scope.  The category 
+is defined by the "category" var, and the scope is defined by is denoted by the "scope" var.
+
+### Request
+"category": What variable the aggregated_amount is broken up by.
+   
+   ex: `"awarding_agency", "funding_agency", "recipient", "cfda_programs", "industry_codes"`
+    
+    
+"scope": Scope adds another level of aggregation to category.  The possible scopes are dependent on the category var.
+
+- if category is "awarding_agency" or "funding_agency", possible scopes are `"agency", "subagency", or, in the future, "offices"`
+- if category is "recipient", possible scopes are `(future) "parent_duns", "duns", or (future) "recipient_type"`
+- if category is cfda_programs, the scope variable is not included in the request.
+- if category is industry_codes, possible scopes are `"psc" or "naics"`
+
+
+filter: how the awards are filtered.  The filter object is defined here.
+
+https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+
+limit (**OPTIONAL**):  how many results are returned
+
+page (**OPTIONAL**):  what page of results are returned
+
+```
+{
+  "filters": {
+        "keyword": "4X4 PICKUP, FULL SIZE, CREW CAB, SRW, MIN 9900 LBS GVWR",
+        "time_period": [
+            {
+                "start_date": "2017-01-18",
+                "end_date": "2017-06-04"
+            }
+        ],
+        "agencies": [
+            {
+                "type": "awarding",
+                "tier": "toptier",
+                "name": "General Services Administration"
+            },
+            {
+                "type": "awarding",
+                "tier": "subtier",
+                "name": "Federal Acquisition Service"
+            },
+                        {
+                "type": "funding",
+                "tier": "toptier",
+                "name": "Department of the Interior"
+            },
+            {
+                "type": "funding",
+                "tier": "subtier",
+                "name": "U.S. Fish and Wildlife Service"
+            }
+        ],
+        "legal_entities": ["99266"],
+        "award_type_codes": ["C"],
+        "recipient_scope": "domestic",
+        "recipient_locations": [105125],
+        "recipient_type_names": ["Unknown Types"],
+        "place_of_performance_scope": "domestic",
+        "place_of_performance_locations": [8455],
+        "award_ids": [2073169],
+        "award_amounts": [
+            {
+                "lower_bound": 20000.00,
+                "upper_bound": 30000.00
+            }
+        ],
+        "naics_codes": [336111],
+        "psc_codes": ["2310"],
+        "contract_pricing_type_codes": ["K"],
+        "set_aside_type_codes": ["NONE"],
+        "extent_competed_type_codes": ["A"] 
+  },
+  "limit": 10,
+  "category": "awarding_agency",
+  "scope": "agency",
+  "page": 1
+}
+```
+
+
+### Response (JSON)
+
+```
+{
+    "category": "awarding_agency",
+    "scope": "agency",
+    "limit": 10,
+    "results": [
+        {
+            "agency_name": "General Services Administration",
+            "agency_abbreviation": "GSA",
+            "aggregated_amount": 28040
+        }
+    ],
+    "page_metadata": {
+        "page": 1,
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "hasNext": false,
+        "hasPrevious": false
+    }
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+### Other Search Filters
+https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
+
+## [Spending-by-Geography](#spending-by-geography)
+**Route:** `/api/v2/search/spending_by_geography/`
+
+**Method:** `POST`
+
+This route takes award filters, and returns spending by state code.  
+
+### Request
+scope: Scope defines what location is used for filtering the aggregated_amount.
+
+filter: how the awards are filtered.  The filter object is defined here.
+
+https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+
+
+```
+{
+	"scope": "place_of_performance",
+	"filters": {
+	    "award_type_codes": ["A", "B", "03"],
+	    "award_ids": [1, 2, 3],
+	    "award_amounts": [
+		      {
+			"lower_bound": 1000000.00,
+			"upper_bound": 25000000.00
+		      },
+		      {
+			"upper_bound": 1000000.00
+		      },
+		      {
+			"lower_bound": 500000000.00
+		      }
+    	     ]
+	}
+}
+```
+
+
+### Response (JSON)
+
+```
+{
+    "scope": "place_of_performance",
+    "results": [
+        {
+            "state_code": "MN",
+            "aggregated_amount": 0
+        },
+        {
+            "state_code": "WA",
+            "aggregated_amount": -0.02
+        },
+        {
+            "state_code": "LA",
+            "aggregated_amount": 0
+        },
+        {
+            "state_code": "MD",
+            "aggregated_amount": 675909.94
+        },
+        {
+            "state_code": "DC",
+            "aggregated_amount": 6393118.28
+        },
+        {
+            "state_code": "VA",
+            "aggregated_amount": 73700
+        }
+    ]
+}
+
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+### Other Search Filters
+https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
+
+## [Spending-by-Award](#spending-by-award)
+**Route:** `/api/v2/search/spending_by_award/`
+
+**Method:** `POST`
+
+This route takes award filters and fields, and returns the fields of the filtered awards.  
+
+### Request
+field: Defines what award variables are returned.
+
+filter: Defines how the awards are filtered.  The filter object is defined here.
+
+https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+
+limit(**OPTIONAL**): how many results are returned
+
+sort (**OPTIONAL**): Optional parameter indicating what value results should be sorted by. Valid options are any of the fields in the JSON objects in the response. Defaults to the first `field` provided.
+
+order (**OPTIONAL**): Optional parameter indicating what direction results should be sorted by. Valid options include `asc` for ascending order or `desc` for descending order. Defaults to `asc`.
+
+```
+{
+  "filters": {
+       "award_type_codes": ["10"],
+       "agencies": [
+            {
+                 "type": "awarding",
+                 "tier": "toptier",
+                 "name": "Social Security Administration"
+            },
+            {
+                 "type": "awarding",
+                 "tier": "subtier",
+                 "name": "Social Security Administration"
+            },
+            {
+                 "type": "funding",
+                 "tier": "toptier",
+                 "name": "Social Security Administration"
+            },
+            {
+                 "type": "funding",
+                 "tier": "subtier",
+                 "name": "Social Security Administration"
+            }
+       ],
+       "legal_entities": [779928],
+       "recipient_scope": "domestic",
+       "recipient_locations": [650597],
+       "recipient_type_names": ["Individual"],
+       "place_of_performance_scope": "domestic",
+       "place_of_performance_locations": [60323],
+       "award_amounts": [
+              {
+                  "lower_bound": 1500000.00,
+                  "upper_bound": 1600000.00
+              }
+       ],
+       "award_ids": [1018950]
+  },
+  "fields": ["Award ID", "Recipient Name", "Start Date", "End Date", "Award Amount", "Awarding Agency", "Awarding Sub Agency", "Award Type", "Funding Agency", "Funding Sub Agency"],
+  "sort": "Recipient Name",
+  "order": "desc"
+}
+```
+### Fields
+The possible fields returned are split by contracts or assistace awards (loans, grants, etc.)
+
+#### Possible Contract Fields w/ db mapping
+```
+    'Award ID': 'piid',
+    'Recipient Name': 'recipient__recipient_name',
+    'Start Date': 'period_of_performance_start_date',
+    'End Date': 'period_of_performance_current_end_date',
+    'Award Amount': 'total_obligation',
+    'Funding Agency': 'funding_agency__toptier_agency__name',
+    'Funding Sub Agency': 'funding_agency__subtier_agency__name',
+    'Contract Award Type': 'type_description',
+    'Contract Description': 'description',
+    'Signed Date': 'date_signed',
+    'Potential Award Amount': 'potential_total_value_of_award',
+    'Awarding Agency': 'awarding_agency__toptier_agency__name',
+    'Awarding Sub Agency': 'awarding_agency__subtier_agency__name',
+    'Awarding Office': 'awarding_agency__office_agency__name',
+    'Funding Office': 'funding_agency__office_agency__name',
+    'Recipient Address Line 1': 'recipient__location__address_line1',
+    'Recipient Address Line 2': 'recipient__location__address_line2',
+    'Recipient Address Line 3': 'recipient__location__address_line3',
+    'Recipient Country': 'recipient__location__country_name',
+    'Recipient State': 'recipient__location__state_code',
+    'Recipient Province': 'recipient__location__foreign_province',
+    'Recipient County': 'recipient__location__county_name',
+    'Recipient City': 'recipient__location__city_name',
+    'Recipient Zip Code': 'recipient__location__zip5',
+    'Place of Performance City': 'place_of_performance__city_name',
+    'Place of Performance Zip Code': 'place_of_performance__zip5',
+    'Place of Performance Country': 'place_of_performance__country_name',
+    'Place of Performance State': 'place_of_performance__state_name',
+    'Place of Performance Province': 'place_of_performance__foreign_province',
+    'Recipient DUNS Number': 'recipient__recipient_unique_id',
+    'Recipient Ultimate DUNS Number': 'recipient__parent_recipient_unique_id',
+    'Contract Pricing Type': 'latest_transaction__contract_data__type_of_contract_pricing',
+    'Recipient Congressional District': 'recipient__location__congressional_code',
+    'Recipient Phone Number': 'recipient__vendor_phone_number',
+    'Recipient Fax Number': 'recipient__vendor_fax_number',
+    'Place of Performance Congressional District': 'place_of_performance__congressional_code',
+    'Place of Performance County': 'place_of_performance__county_name',
+    'Parent Award ID': 'latest_transaction__contract_data__parent_award_id',
+    'IDV Type': 'latest_transaction__contract_data__idv_type',
+    'IDC Type': 'latest_transaction__contract_data__type_of_idc',
+    'IDV Agency Identifier': 'latest_transaction__contract_data__referenced_idv_agency_identifier',
+    'Multiple or Single Award IDV': 'latest_transaction__contract_data__multiple_or_single_award_idv',
+    'Solicitation ID': 'latest_transaction__contract_data__solicitation_identifier',
+    'Solicitation Procedures': 'latest_transaction__contract_data__solicitation_procedures',
+    'Number of Offers Received': 'latest_transaction__contract_data__number_of_offers_received',
+    'Extent Competed': 'latest_transaction__contract_data__extent_competed_description',
+    'Set-Aside Type': 'latest_transaction__contract_data__type_set_aside_description',
+    'Commercial Item Acquisition Procedures': 'latest_transaction__contract_data__commercial_item_acquisition_procedures_description',
+    'Commercial Item Test Program': 'latest_transaction__contract_data__commercial_item_test_program',
+    'Evaluated Preference': 'latest_transaction__contract_data__evaluated_preference_description',
+    'FedBizOpps': 'latest_transaction__contract_data__fed_biz_opps_description',
+    'Small Business Competitiveness Demonstration Program': 'latest_transaction__contract_data__small_business_competitiveness_demonstration_program',
+    'PSC Code': 'latest_transaction__contract_data__product_or_service_code',
+    'NAICS Code': 'latest_transaction__contract_data__naics',
+    'NAICS Description': 'latest_transaction__contract_data__naics_description',
+    'DoD Claimant Program Code': 'latest_transaction__contract_data__dod_claimant_program_code',
+    'Program, System, or Equipment Code': 'latest_transaction__contract_data__program_system_or_equipment_code',
+    'Information Technology Commercial Item Category': 'latest_transaction__contract_data__information_technology_commercial_item_category_description',
+    'Sea Transportation': 'latest_transaction__contract_data__sea_transportation_description',
+    'Clinger-Cohen Act Compliant': 'latest_transaction__contract_data__clinger_cohen_act_planning',
+    'Subject To Davis Bacon Act': 'latest_transaction__contract_data__davis_bacon_act_description',
+    'Subject To Service Contract Act': 'latest_transaction__contract_data__service_contract_act_description',
+    'Subject To Walsh Healey Act': 'latest_transaction__contract_data__walsh_healey_act',
+    'Consolidated Contract': 'latest_transaction__contract_data__consolidated_contract',
+    'Cost or Pricing Data': 'latest_transaction__contract_data__cost_or_pricing_data_description',
+    'Fair Opportunity Limited Sources': 'latest_transaction__contract_data__fair_opportunity_limited_sources_description',
+    'Foreign Funding': 'latest_transaction__contract_data__foreign_funding_description',
+    'Interagency Contracting Authority': 'latest_transaction__contract_data__interagency_contracting_authority_description',
+    'Major program': 'latest_transaction__contract_data__major_program',
+    'Multi Year Contract': 'latest_transaction__contract_data__multi_year_contract',
+    'Price Evaluation Adjustment Preference Percent Difference': 'latest_transaction__contract_data__price_evaluation_adjustment_preference_percent_difference',
+    'Program Acronym': 'latest_transaction__contract_data__program_acronym',
+    'Purchase Card as Payment Method': 'latest_transaction__contract_data__purchase_card_as_payment_method',
+    'Subcontracting Plan': 'latest_transaction__contract_data__subcontracting_plan_description'
+ ``` 
+  
+#### Possible Grant Fields w/ db mapping
+```
+    'Award ID': 'fain',
+    'Recipient Name': 'recipient__recipient_name',
+    'Start Date': 'period_of_performance_start_date',
+    'End Date': 'period_of_performance_current_end_date',
+    'Award Amount': 'total_obligation',
+    'Awarding Agency': 'awarding_agency__toptier_agency__name',
+    'Awarding Sub Agency': 'awarding_agency__subtier_agency__name',
+    'Award Type': 'type',
+    'Funding Agency': 'funding_agency__toptier_agency__name',
+    'Funding Sub Agency': 'funding_agency__subtier_agency__name'
+```
+
+#### Possible Loan Fields w/ db mapping
+```
+    'Award ID': 'fain',
+    'Recipient Name': 'recipient__recipient_name',
+    'Issued Date': 'latest_transaction__action_date',
+    'Loan Value': 'latest_transaction__assistance_data__face_value_loan_guarantee',
+    'Subsidy Cost': 'latest_transaction__assistance_data__original_loan_subsidy_cost',
+    'Awarding Agency': 'awarding_agency__toptier_agency__name',
+    'Awarding Sub Agency': 'awarding_agency__subtier_agency__name',
+    'Funding Agency': 'funding_agency__toptier_agency__name',
+    'Funding Sub Agency': 'funding_agency__subtier_agency__name'
+``` 
+
+#### Possible Direct Payment Fields w/ db mapping
+```
+    'Award ID': 'fain',
+    'Recipient Name': 'recipient__recipient_name',
+    'Start Date': 'period_of_performance_start_date',
+    'End Date': 'period_of_performance_current_end_date',
+    'Award Amount': 'total_obligation',
+    'Awarding Agency': 'awarding_agency__toptier_agency__name',
+    'Awarding Sub Agency': 'awarding_agency__subtier_agency__name',
+    'Award Type': 'type',
+    'Funding Agency': 'funding_agency__toptier_agency__name',
+    'Funding Sub Agency': 'funding_agency__subtier_agency__name'
+```
+
+#### Possible Other Award Fields w/ db mapping
+```
+    'Award ID': 'fain',
+    'Recipient Name': 'recipient__recipient_name',
+    'Start Date': 'period_of_performance_start_date',
+    'End Date': 'period_of_performance_current_end_date',
+    'Award Amount': 'total_obligation',
+    'Awarding Agency': 'awarding_agency__toptier_agency__name',
+    'Awarding Sub Agency': 'awarding_agency__subtier_agency__name',
+    'Award Type': 'type',
+    'Funding Agency': 'funding_agency__toptier_agency__name',
+    'Funding Sub Agency': 'funding_agency__subtier_agency__name'
+```
+  
+### Response (JSON)
+
+```
+{
+    "limit": 10,
+    "results": [
+        {
+            "Award ID": null,
+            "Recipient Name": "MULTIPLE RECIPIENTS",
+            "Start Date": null,
+            "End Date": null,
+            "Award Amount": 1573663,
+            "Awarding Agency": "Social Security Administration",
+            "Awarding Sub Agency": "Social Security Administration",
+            "Award Type": "10",
+            "Funding Agency": "Social Security Administration",
+            "Funding Sub Agency": "Social Security Administration"
+        }
+    ],
+    "page_metadata": {
+        "page": 1,
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "hasNext": false,
+        "hasPrevious": false
+    }
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+### Other Search Filters
+https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
+
+## [Spending-by-Award-Count](#spending-by-award-count)
+**Route:** `/api/v2/search/spending_by_award_count/`
+
+**Method:** `POST`
+
+This route takes award filters, and returns the number of awards in each award type (Contracts, Loans, Gran.  
+
+### Request
+
+filter: Defines how the awards are filtered.  The filter object is defined here.
+
+https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+
+
+```
+{
+  "filters": {
+       "award_type_codes": ["10"],
+       "agencies": [
+            {
+                 "type": "awarding",
+                 "tier": "toptier",
+                 "name": "Social Security Administration"
+            },
+            {
+                 "type": "awarding",
+                 "tier": "subtier",
+                 "name": "Social Security Administration"
+            },
+            {
+                 "type": "funding",
+                 "tier": "toptier",
+                 "name": "Social Security Administration"
+            },
+            {
+                 "type": "funding",
+                 "tier": "subtier",
+                 "name": "Social Security Administration"
+            }
+       ],
+       "legal_entities": [779928],
+       "recipient_scope": "domestic",
+       "recipient_locations": [650597],
+       "recipient_type_names": ["Individual"],
+       "place_of_performance_scope": "domestic",
+       "place_of_performance_locations": [60323],
+       "award_amounts": [
+              {
+                  "lower_bound": 1500000.00,
+                  "upper_bound": 1600000.00
+              }
+       ],
+       "award_ids": [1018950]
+  }
+}
+```
+
+  
+### Response (JSON)
+
+```
+{
+    "results": {
+        "grants": 0,
+        "loans": 0,
+        "contracts": 0,
+        "direct_payments": 1,
+        "other": 0
+    }
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+```
+
+### Other Search Filters
+https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
