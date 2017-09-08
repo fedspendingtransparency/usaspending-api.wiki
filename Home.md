@@ -12,7 +12,7 @@
 | [/api/v2/award_spending/award_category/](#award-spending-award-category) |
 | [/api/v2/award_spending/recipient/](#award-spending-recipient) |
 | [/api/v2/awards/last_updated/](#awards-last-updated) |
-| [/api/v2/federal_accounts/object_class/:federal_account_id](#federal-accounts-object-class) |
+| [/api/v2/federal_account/:federal_account_id/available_object_classes](#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 | [/api/v2/search/spending-over-time/](#spending-over-time) |
@@ -842,37 +842,45 @@ Possible HTTP Status Codes:
 ```
 
 ## [Federal Accounts Object Class](#usaspending-api-documentation)
-**Route:** `/api/v2/federal_accounts/object_class/:federal_account_id`
+**Route**:```/api/v2/federal_account/:federal_account_id/available_object_classes```
 
-**Method:** `GET`
+**Method**: ```GET```
 
-This route sends a request to the backend to retrieve relevent Object Classes for the specified Federal Account
+This route sends a request to the backend to retrieve minor object classes rolled up under major classes filtered by federal account.
 
-### Response (JSON)
+### Required Parameters
+* ```federal_account_id```: **required** - an integer representing the federal account id to filter on
+
+### Response (JSON) 
+HTTP Status Code: 200
 
 ```
-{
-  "results":
-  [
+{"results":[
     {
-      "major_object_class_name": "Personnel compensation and benefits",
-      "object_class_names": ["Full-time permanent", "Other than full-time permanent", ...]
-    },
-    ...
-  ]
+      id: 1,
+      name: "Personnel compensation and benefits",
+      minor_object_class: [
+          {
+            id: 2,
+            name: "Full-time permanent"
+          },
+      ...]
+     },
+  ...]
 }
 ```
+
+### Response Attributes Description
+* ```id```: Major object class id. Reference for filtering
+* ```name```: Major object class name/label 
+* ```minor_object_class:id```: Minor object class id. Reference for filtering
+* ```minor_object_class:name```: Minor object class name/label
 
 ### Errors
 Possible HTTP Status Codes:
-* 400 : Missing parameters
-* 500 : All other errors
+* 400: Missing Parameter
+* 500: All other errors
 
-```
-{
-  "message": "Sample error message"
-}
-```
 
 ## [Financial Balances](#usaspending-api-documentation)
 **Route:** `/api/v2/financial_balances/agencies`
