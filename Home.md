@@ -1446,6 +1446,7 @@ The possible fields returned are split by contracts or assistace awards (loans, 
     "limit": 10,
     "results": [
         {
+            "internal_id": 1018950,
             "Award ID": null,
             "Recipient Name": "MULTIPLE RECIPIENTS",
             "Start Date": null,
