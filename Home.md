@@ -12,7 +12,7 @@
 | [/api/v2/award_spending/award_category/](#award-spending-award-category) |
 | [/api/v2/award_spending/recipient/](#award-spending-recipient) |
 | [/api/v2/awards/last_updated/](#awards-last-updated) |
-| [/api/v2/federal_account/:federal_account_id/available_object_classes](#federal-accounts-object-class) |
+| [/api/v2/federal_accounts/:federal_account_id/available_object_classes](#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
 | [/api/v2/search/spending-over-time/](#spending-over-time) |
@@ -842,7 +842,7 @@ Possible HTTP Status Codes:
 ```
 
 ## [Federal Accounts Object Class](#usaspending-api-documentation)
-**Route**:```/api/v2/federal_account/:federal_account_id/available_object_classes```
+**Route**:```/api/v2/federal_accounts/:federal_account_id/available_object_classes```
 
 **Method**: ```GET```
 
@@ -855,25 +855,26 @@ This route sends a request to the backend to retrieve minor object classes rolle
 HTTP Status Code: 200
 
 ```
-{"results":[
-    {
-      id: 1,
-      name: "Personnel compensation and benefits",
-      minor_object_class: [
-          {
-            id: 2,
-            name: "Full-time permanent"
-          },
-      ...]
-     },
-  ...]
+{
+    "results": [
+        {
+            "id": "20",
+            "name": "Contractual services and supplies",
+            "minor_object_class": [
+                {
+                    "id": "220",
+                    "name": "Transportation of things"
+                },
+            ...]
+        },
+    ...]
 }
 ```
 
 ### Response Attributes Description
-* ```id```: Major object class id. Reference for filtering
+* ```id```: Major object class id (Major object class code) Reference for filtering
 * ```name```: Major object class name/label 
-* ```minor_object_class:id```: Minor object class id. Reference for filtering
+* ```minor_object_class:id```: Minor object class id (Minor object class code). Reference for filtering
 * ```minor_object_class:name```: Minor object class name/label
 
 ### Errors
