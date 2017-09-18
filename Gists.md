@@ -48,3 +48,7 @@ https://gist.github.com/russellbodine/287243c211ad59bebda701c8d9e0498f
 ## /references/toptier_agency
 https://gist.github.com/nmonga91/4c758dfabfc89b9089f88781c67c7371
 
+# Other endpoints
+
+## /v2/download/transactions, /v2/download/awards/
+https://gist.github.com/catherinedevlin/eed19de0d9193cfff1f17f2f85d73bd9
