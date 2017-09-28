@@ -845,7 +845,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## Awards Download
+## [Awards Download](#download-awards)
 **Route:** `/v2/download/awards/`
 
 **Method:** `POST`
@@ -903,7 +903,7 @@ This route sends a request to the backend to begin generating a zipfile of award
 * `seconds_elapsed` is time spent generating the CSVs; always `null` for this endpoint, since the response is returned before generation begins
 
 
-## Transactions Download
+## [Transactions Download](#download-transactions)
 **Route:** `/v2/download/transactions/`
 
 **Method:** `POST`
@@ -962,7 +962,7 @@ This route sends a request to the backend to begin generating a zipfile of trans
 
 
 
-## Download Status
+## [Download Status](#download-status)
 **Route:** `/v2/download/status/`
 
 **Method:** `GET`
