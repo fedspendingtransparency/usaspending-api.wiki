@@ -12,6 +12,9 @@
 | [/api/v2/award_spending/award_category/](#award-spending-award-category) |
 | [/api/v2/award_spending/recipient/](#award-spending-recipient) |
 | [/api/v2/awards/last_updated/](#awards-last-updated) |
+| [/api/v2/download/awards/](#download-awards) |
+| [/api/v2/download/transactions/](#download-transactions) |
+| [/api/v2/download/status/](#download-status) |
 | [/api/v2/federal_accounts/:federal_account_id/available_object_classes](#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
@@ -104,9 +107,9 @@ This route sends a request to the backend to retrieve award IDs matching the spe
       			"popular_name": "pop name"
 		},
 		....
-		
+
 	],
-	
+
 }
 ```
 
@@ -201,9 +204,9 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 			"naics_decription": "OFFICE ADMINISTRATIVE SERVICES"
 		},
 		....
-		
+
 	],
-	
+
 }
 ```
 
@@ -248,9 +251,9 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 			"product_or_service_code": "561110",
 		},
 		....
-		
+
 	],
-	
+
 }
 ```
 
@@ -558,7 +561,7 @@ HTTP Status Code: 200
 ### Errors
 Possible HTTP Status Codes:
 
-- 400 : Missing parameters 
+- 400 : Missing parameters
 
 - 500 : All other errors
 
@@ -675,7 +678,7 @@ HTTP Status Code: 200
 
 Possible HTTP Status Codes:
 
-- 400 : Missing parameters 
+- 400 : Missing parameters
 
 - 500 : All other errors
 ```
@@ -691,7 +694,7 @@ Possible HTTP Status Codes:
 
 **Method**: `GET`
 
-This route sends a request to the backend to retrieve awarded amounts for all recipients for a specified awarding agency based on the fiscal year, and optional award category. 
+This route sends a request to the backend to retrieve awarded amounts for all recipients for a specified awarding agency based on the fiscal year, and optional award category.
 
 `Awarding Agency may be a Sub-Tier Agency.`
 
@@ -805,7 +808,7 @@ HTTP Status Code: 200
 
 Possible HTTP Status Codes:
 
-- 400 : Missing parameters 
+- 400 : Missing parameters
 
 - 500 : All other errors
 ```
@@ -842,6 +845,165 @@ Possible HTTP Status Codes:
 }
 ```
 
+## Awards Download
+**Route:** `/v2/download/awards/`
+
+**Method:** `POST`
+
+This route sends a request to the backend to begin generating a zipfile of award data in CSV form for download.
+
+### Request example
+
+```
+{
+    "filters": {},
+    "columns": [
+        "award_type",
+        "awarding_agency_code"
+    ]
+}
+```
+
+### Request Parameters Description
+
+* `filters` - *required* - a standard Search v2 JSON filter object
+* `columns` - *required* - an array of column names (using the `value` string from the `/v2/download/columns` endpoint)
+    * API should generate a CSV with columns in the same order as the array
+    * An empty columns array returns all available columns
+
+### Response (JSON)
+
+```
+{
+   "status":"ready",
+   "total_rows":null,
+   "file_name":"5757660_968336105_awards.zip",
+   "total_size":null,
+   "total_columns":null,
+   "message":null,
+   "url":"/Volumes/exlinux/Users/catherine/werk/dataact/usaspending-api/downloads/5757660_968336105_awards.zip",
+   "seconds_elapsed":null
+}
+```
+
+* `total_size` is the estimated file size of the CSV in kilobytes, or `null` if not finished
+* `total_columns` is the number of columns in the CSV, or `null` if not finished
+* `total_rows` is the number of rows in the CSV, or `null` if not finished
+* `file_name` is the name of the zipfile containing CSVs that will be generated
+    * File name is a timestamp followed by `_awards`
+* `status` is a string representing the current state of the CSV generation request. Possible values are:
+    * `ready` - job is ready to be run
+    * `running` - job is currently in progress
+    * `finished` - job is complete
+    * `failed` - job failed to complete
+
+  For this endpoint, `status` will always be `ready`, since the response is returned before generation begins
+* `url` - the URL for the file
+* `message` - a human readable error message if the `status` is `failed`, otherwise `null`
+* `seconds_elapsed` is time spent generating the CSVs; always `null` for this endpoint, since the response is returned before generation begins
+
+
+## Transactions Download
+**Route:** `/v2/download/transactions/`
+
+**Method:** `POST`
+
+This route sends a request to the backend to begin generating a zipfile of transaction data in CSV form for download.
+
+### Request example
+
+```
+{
+    "filters": {},
+    "columns": [
+        "award_type",
+        "awarding_agency_code"
+    ]
+}
+```
+
+### Request Parameters Description
+
+* `filters` - *required* - a standard Search v2 JSON filter object
+* `columns` - *required* - an array of column names (using the `value` string from the `/v2/download/columns` endpoint)
+    * API should generate a CSV with columns in the same order as the array
+    * An empty columns array returns all available columns
+
+### Response (JSON)
+
+```
+{
+   "status":"ready",
+   "total_rows":null,
+   "file_name":"5757388_622958899_transactions.zip",
+   "total_size":null,
+   "total_columns":null,
+   "message":null,
+   "url":"/Volumes/exlinux/Users/catherine/werk/dataact/usaspending-api/downloads/5757388_622958899_transactions.zip",
+   "seconds_elapsed":null
+}
+```
+
+* `total_size` is the estimated file size of the CSV in kilobytes, or `null` if not finished
+* `total_columns` is the number of columns in the CSV, or `null` if not finished
+* `total_rows` is the number of rows in the CSV, or `null` if not finished
+* `file_name` is the name of the zipfile containing CSVs that will be generated
+    * File name is timestamp plus `_transactions`
+* `status` is a string representing the current state of the CSV generation request. Possible values are:
+    * `ready` - job is ready to be run
+    * `running` - job is currently in progress
+    * `finished` - job is complete
+    * `failed` - job failed to complete
+
+  For this endpoint, `status` will always be `ready`, since the response is returned before generation begins
+* `url` - the URL for the file
+* `message` - a human readable error message if the `status` is `failed`, otherwise `null`
+* `seconds_elapsed` is time spent generating the CSVs; always `null` for this endpoint, since the response is returned before generation begins
+
+
+
+## Download Status
+**Route:** `/v2/download/status/`
+
+**Method:** `GET`
+
+This route gets the current status of a download job that was earlier requested with the `v2/download/awards/` or `v2/download/transaction/` endpoint.
+
+### Query Parameters Description
+
+* `file_name` - *required* - Taken from the `file_name` field of the `v2/download/awards/` or `v2/download/transactions` response.
+
+### Response (JSON)
+
+
+```
+{
+   "status":"finished",
+   "total_rows":3317,
+   "file_name":"5757388_622958899_transactions.zip",
+   "total_size":3334.475,
+   "total_columns":214,
+   "message":null,
+   "url":"/Volumes/exlinux/Users/catherine/werk/dataact/usaspending-api/downloads/5757388_622958899_transactions.zip",
+   "seconds_elapsed":"0.438393"
+}
+```
+
+* `total_size` is the estimated file size of the CSV in kilobytes, or `null` if not finished
+* `total_columns` is the number of columns in the CSV, or `null` if not finished
+* `total_rows` is the number of rows in the CSV, or `null` if not finished
+* `file_name` is the name of the zipfile containing CSVs that will be generated
+    * File name is timestamp followed by `_transactions` or `_awards`
+* `status` is a string representing the current state of the CSV generation request. Possible values are:
+    * `ready` - job is ready to be run
+    * `running` - job is currently in progress
+    * `finished` - job is complete
+    * `failed` - job failed to complete
+* `url` - the URL for the file
+* `message` - a human readable error message if the `status` is `failed`, otherwise it is `null`
+* `seconds_elapsed` is the time taken to genereate the file (if `status` is `finished` or `failed`), or time taken so far (if `running`)
+
+
 ## [Federal Accounts Object Class](#usaspending-api-documentation)
 **Route**:```/api/v2/federal_accounts/:federal_account_id/available_object_classes```
 
@@ -852,7 +1014,7 @@ This route sends a request to the backend to retrieve minor object classes rolle
 ### Required Parameters
 * ```federal_account_id```: **required** - an integer representing the federal account id to filter on
 
-### Response (JSON) 
+### Response (JSON)
 HTTP Status Code: 200
 
 ```
@@ -874,7 +1036,7 @@ HTTP Status Code: 200
 
 ### Response Attributes Description
 * ```id```: Major object class id (Major object class code) Reference for filtering
-* ```name```: Major object class name/label 
+* ```name```: Major object class name/label
 * ```minor_object_class:id```: Minor object class id (Minor object class code). Reference for filtering
 * ```minor_object_class:name```: Minor object class name/label
 
@@ -938,10 +1100,10 @@ This route sends a request to the backend to retrieve all toptier agencies and r
       {
         'agency_id': 4,
         'abbreviation': 'tta_abrev',
-        'agency_name': 'tta_name', 
-        'active_fy': '2017', 
+        'agency_name': 'tta_name',
+        'active_fy': '2017',
         'active_fq': '2',
-        'outlay_amount': 2.00, 
+        'outlay_amount': 2.00,
         'obligated_amount': 2.00,
         'budget_authority_amount': 2.00,
         'current_total_budget_authority_amount': 3860000000.00,
@@ -955,10 +1117,10 @@ This route sends a request to the backend to retrieve all toptier agencies and r
 ### Response Attributes Description
 
 * `agency_id`: Agency ID. Used as a reference for other endpoints for agency related lookups.
-* `abbreviation`: The agency's acronym 
+* `abbreviation`: The agency's acronym
 * `agency_name`: Agency name
-* `active_fy`: most recent fiscal year data is provided for that agency 
-* `active_fq`: most recent fiscal quarter data is provided for that agency 
+* `active_fy`: most recent fiscal year data is provided for that agency
+* `active_fq`: most recent fiscal quarter data is provided for that agency
 * `outlay_amount`: Agency's outlay amount
 * `obligated_amount`: Agency's obligated amount
 * `budget_authority_amount`: Agency total budget authority
@@ -1013,7 +1175,7 @@ https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-loca
       			"aggregated_amount": "200000000"
 		},
 		....
-		
+
 	]
 }
 ```
@@ -1037,15 +1199,15 @@ https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search
 
 **Method:** `POST`
 
-This route takes award filters, and returns spending by the defined category/scope.  The category 
+This route takes award filters, and returns spending by the defined category/scope.  The category
 is defined by the "category" var, and the scope is defined by is denoted by the "scope" var.
 
 ### Request
 "category": What variable the aggregated_amount is broken up by.
-   
+
    ex: `"awarding_agency", "funding_agency", "recipient", "cfda_programs", "industry_codes"`
-    
-    
+
+
 "scope": Scope adds another level of aggregation to category.  The possible scopes are dependent on the category var.
 
 - if category is "awarding_agency" or "funding_agency", possible scopes are `"agency", "subagency", or, in the future, "offices"`
@@ -1112,7 +1274,7 @@ page (**OPTIONAL**):  what page of results are returned
         "psc_codes": ["2310"],
         "contract_pricing_type_codes": ["K"],
         "set_aside_type_codes": ["NONE"],
-        "extent_competed_type_codes": ["A"] 
+        "extent_competed_type_codes": ["A"]
   },
   "limit": 10,
   "category": "awarding_agency",
@@ -1166,7 +1328,7 @@ https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search
 
 **Method:** `POST`
 
-This route takes award filters, and returns spending by state code.  
+This route takes award filters, and returns spending by state code.
 
 ### Request
 scope: Scope defines what location is used for filtering the aggregated_amount.
@@ -1253,7 +1415,7 @@ https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search
 
 **Method:** `POST`
 
-This route takes award filters and fields, and returns the fields of the filtered awards.  
+This route takes award filters and fields, and returns the fields of the filtered awards.
 
 ### Request
 field: Defines what award variables are returned.
@@ -1394,8 +1556,8 @@ The possible fields returned are split by contracts or assistace awards (loans, 
     'Program Acronym': 'latest_transaction__contract_data__program_acronym',
     'Purchase Card as Payment Method': 'latest_transaction__contract_data__purchase_card_as_payment_method',
     'Subcontracting Plan': 'latest_transaction__contract_data__subcontracting_plan_description'
- ``` 
-  
+ ```
+
 #### Possible Grant Fields w/ db mapping
 ```
     'Award ID': 'fain',
@@ -1421,7 +1583,7 @@ The possible fields returned are split by contracts or assistace awards (loans, 
     'Awarding Sub Agency': 'awarding_agency__subtier_agency__name',
     'Funding Agency': 'funding_agency__toptier_agency__name',
     'Funding Sub Agency': 'funding_agency__subtier_agency__name'
-``` 
+```
 
 #### Possible Direct Payment Fields w/ db mapping
 ```
@@ -1450,7 +1612,7 @@ The possible fields returned are split by contracts or assistace awards (loans, 
     'Funding Agency': 'funding_agency__toptier_agency__name',
     'Funding Sub Agency': 'funding_agency__subtier_agency__name'
 ```
-  
+
 ### Response (JSON)
 
 ```
@@ -1501,7 +1663,7 @@ https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search
 
 **Method:** `POST`
 
-This route takes award filters, and returns the number of awards in each award type (Contracts, Loans, Gran.  
+This route takes award filters, and returns the number of awards in each award type (Contracts, Loans, Gran.
 
 ### Request
 
@@ -1553,7 +1715,7 @@ https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-loca
 }
 ```
 
-  
+
 ### Response (JSON)
 
 ```
@@ -1666,7 +1828,7 @@ This route sends a request to the backend to retrieve spending data information 
 
 Possible HTTP Status Codes:
 
-- 400 : Missing parameters 
+- 400 : Missing parameters
 
 - 500 : All other errors
 
