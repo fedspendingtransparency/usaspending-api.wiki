@@ -52,3 +52,6 @@ https://gist.github.com/nmonga91/4c758dfabfc89b9089f88781c67c7371
 
 ## /v2/download/transactions, /v2/download/awards/
 https://gist.github.com/catherinedevlin/eed19de0d9193cfff1f17f2f85d73bd9
+
+## /v2/download/count
+https://gist.github.com/kevinli-work/478bb9645e260a9f6c6ced443bd3e3bb
