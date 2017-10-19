@@ -18,11 +18,11 @@
 | [/api/v2/federal_accounts/:federal_account_id/available_object_classes](#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
-| [/api/v2/search/spending-over-time/](#spending-over-time) |
-| [/api/v2/search/spending-by-category/](#spending-by-category) |
-| [/api/v2/search/spending-by-geography/](#spending-by-geography) |
-| [/api/v2/search/spending-by-award/](#spending-by-award) |
-| [/api/v2/search/spending-by-award-count/](#spending-by-award-count) |
+| [/api/v2/search/spending_over_time/](#spending-over-time) |
+| [/api/v2/search/spending_by_category/](#spending-by-category) |
+| [/api/v2/search/spending_by_geography/](#spending-by-geography) |
+| [/api/v2/search/spending_by_award/](#spending-by-award) |
+| [/api/v2/search/spending_by_award_count/](#spending-by-award-count) |
 | [/api/v2/spending/](#spending-explorer) |
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
