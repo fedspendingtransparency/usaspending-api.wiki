@@ -2,6 +2,7 @@
 
 | Available Endpoints |
 | ------------------- |
+|[Common Filter Object](#filter-object) |
 | [/api/v2/autocomplete/awarding_agency/](#awarding-agency-autocomplete) |
 | [/api/v2/autocomplete/cfda/](#cfda-autocomplete) |
 | [/api/v2/autocomplete/funding_agency/](#funding-agency-autocomplete) |
@@ -25,6 +26,10 @@
 | [/api/v2/search/spending_by_award/](#spending-by-award) |
 | [/api/v2/search/spending_by_award_count/](#spending-by-award-count) |
 | [/api/v2/spending/](#spending-explorer) |
+
+## [Common Filter Object](#filter-object)
+
+Many search filters use a common `filter` request object. This is documented at [https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc](https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc)
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
