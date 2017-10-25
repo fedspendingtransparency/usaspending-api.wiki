@@ -15,6 +15,7 @@
 | [/api/v2/download/awards/](#download-awards) |
 | [/api/v2/download/transactions/](#download-transactions) |
 | [/api/v2/download/status/](#download-status) |
+| [/api/v2/download/count/](#download-count) |
 | [/api/v2/federal_accounts/:federal_account_id/available_object_classes](#federal-accounts-object-class) |
 | [/api/v2/financial_balances/agencies/](#financial-balances) |
 | [/api/v2/references/toptier_agencies/](#toptier-agencies) |
@@ -1003,6 +1004,46 @@ This route gets the current status of a download job that was earlier requested 
 * `message` - a human readable error message if the `status` is `failed`, otherwise it is `null`
 * `seconds_elapsed` is the time taken to genereate the file (if `status` is `finished` or `failed`), or time taken so far (if `running`)
 
+## [Download Transaction Count](#download-count)
+
+**Route:** ` /v2/download/count/`
+
+**Method:** `POST`
+
+Returns the number of transactions that would be included in a download request for the given filter set.
+
+### Request
+
+POST a JSON body:
+
+```
+{
+    "filters": {
+        "time_period": [
+            {
+                "start_date": "2001-01-01",
+                "end_date": "2001-01-31"
+            }
+        ]
+    }
+}
+```
+
+#### Request Parameters Description
+
+* `filters` - *required* - a standard [Search v2 JSON](https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc) filter object
+
+### Response
+
+```
+{
+    "transaction_rows_gt_limit": true
+}
+```
+
+* `transaction_rows_gt_limit` is a boolean returning whether the transaction count is over the maximum row limit.
+
+**Note:** This endpoint will only count the rows for _transactions_. Frontend will disable the download button whenever transaction row count exceeds 500,000 regardless of the award row count. We'll name the key `transaction_rows` in case we need to add award counts in the future.
 
 ## [Federal Accounts Object Class](#usaspending-api-documentation)
 **Route**:```/api/v2/federal_accounts/:federal_account_id/available_object_classes```
