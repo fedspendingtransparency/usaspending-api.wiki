@@ -1004,7 +1004,7 @@ This route gets the current status of a download job that was earlier requested 
 * `message` - a human readable error message if the `status` is `failed`, otherwise it is `null`
 * `seconds_elapsed` is the time taken to genereate the file (if `status` is `finished` or `failed`), or time taken so far (if `running`)
 
-## [Download Transaction Count](#download-count)
+## [Download Count](#download-count)
 
 **Route:** ` /v2/download/count/`
 
