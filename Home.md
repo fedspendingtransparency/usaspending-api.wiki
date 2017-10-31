@@ -232,14 +232,19 @@ Possible HTTP Status Codes:
 
 **Method:** `POST`
 
-This route sends a request to the backend to retrieve award IDs matching the specified search text.
+This route sends a request to the backend to retrieve product or service (PSC) codes and their descriptions based on a search string. This may be the 4-character PSC code or a description string.
 
-### Request example
+### Request examples
 
 ```
 {
-	"search_text": "561",
-	"limit": 10
+	"search_text": "rail"
+}
+```
+
+```
+{
+	"search_text": "V213"
 }
 ```
 
@@ -248,18 +253,20 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 * `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
 * `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
 
-### Response (JSON)
+### Response example
 
 ```
 {
-	"results": [
-		{
-			"product_or_service_code": "561110",
-		},
-		....
-
-	],
-
+    "results": [
+        {
+            "product_or_service_code": "2220",
+            "psc_description": "RAIL CARS"
+        },
+        {
+            "product_or_service_code": "AS30",
+            "psc_description": "R&D-TRANS-RAIL"
+        }
+    ]
 }
 ```
 
