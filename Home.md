@@ -13,8 +13,8 @@
 | [/api/v2/award_spending/award_category/](#award-spending-award-category) |
 | [/api/v2/award_spending/recipient/](#award-spending-recipient) |
 | [/api/v2/awards/last_updated/](#awards-last-updated) |
-| [/api/v2/download/awards/](#download-awards) |
-| [/api/v2/download/transactions/](#download-transactions) |
+| [/api/v2/download/awards/](#awards-download) |
+| [/api/v2/download/transactions/](#transactions-download) |
 | [/api/v2/download/status/](#download-status) |
 | [/api/v2/download/count/](#download-count) |
 | [/api/v2/federal_accounts/:federal_account_id/available_object_classes](#federal-accounts-object-class) |
@@ -858,7 +858,7 @@ Possible HTTP Status Codes:
 }
 ```
 
-## [Awards Download](#download-awards)
+## [Awards Download](#usaspending-api-documentation)
 **Route:** `/v2/download/awards/`
 
 **Method:** `POST`
@@ -916,7 +916,7 @@ This route sends a request to the backend to begin generating a zipfile of award
 * `seconds_elapsed` is time spent generating the CSVs; always `null` for this endpoint, since the response is returned before generation begins
 
 
-## [Transactions Download](#download-transactions)
+## [Transactions Download](#usaspending-api-documentation)
 **Route:** `/v2/download/transactions/`
 
 **Method:** `POST`
@@ -975,7 +975,7 @@ This route sends a request to the backend to begin generating a zipfile of trans
 
 
 
-## [Download Status](#download-status)
+## [Download Status](#usaspending-api-documentation)
 **Route:** `/v2/download/status/`
 
 **Method:** `GET`
@@ -1016,7 +1016,7 @@ This route gets the current status of a download job that was earlier requested 
 * `message` - a human readable error message if the `status` is `failed`, otherwise it is `null`
 * `seconds_elapsed` is the time taken to genereate the file (if `status` is `finished` or `failed`), or time taken so far (if `running`)
 
-## [Download Count](#download-count)
+## [Download Count](#usaspending-api-documentation)
 
 **Route:** ` /v2/download/count/`
 
