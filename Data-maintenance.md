@@ -6,6 +6,10 @@ These are loaded in a one-time (but repeatable, idempotent) process by running `
 
 As of July 2017, the data has been loaded with `--quarter 2`.  
 
+## FSRS subaward data
+
+These are nightly updates from broker executed by running `python manage.py load_fsrs`. Data comes from fsrs_grant, fsrs_subgrant, fsrs_procurement, and fsrs_subcontract tables and relies on transactions and awards that already exist in the database.
+
 # Data Repair
 
 ## Locations 
