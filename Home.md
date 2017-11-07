@@ -29,7 +29,7 @@
 
 ## [Common Filter Object](#usaspending-api-documentation)
 
-Many search filters use a common `filter` request object. This is documented at [https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc](https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc)
+Many search filters use a common `filter` request object. This is documented at [https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation](https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation)
 
 **Note:** All API endpoints will generally have the same error responses, unless otherwise documented under the endpoint in question. Please refer to [API Response Errors](#api-response-errors).
 
