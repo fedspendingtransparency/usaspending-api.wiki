@@ -44,8 +44,8 @@ This route sends a request to the backend to retrieve awarding agencies matching
 
 ```
 {
-	"search_text": "test",
-	"limit": 10
+    "search_text": "test",
+    "limit": 10
 }
 ```
 
@@ -58,27 +58,27 @@ This route sends a request to the backend to retrieve awarding agencies matching
 
 ```
 {
-	"results": {
-		[
-			{
-				"id": 1301,
-				"toptier_flag": false,
-				"toptier_agency": {
-					"cgac_code": "097",
-					"fpds_code": "9700",
-					"abbreviation": "DOD",
-					"name": "Department of Defense"
-				},
-				"subtier_agency": {
-					"subtier_code": "5703",
-					"abbreviation": "",
-					"name": "Air Force Operational Test and Evaluation Center "
-				},
-				"office_agency": null
-			},
-			...
-		]
-	}
+    "results": {
+        [
+            {
+                "id": 1301,
+                "toptier_flag": false,
+                "toptier_agency": {
+                    "cgac_code": "097",
+                    "fpds_code": "9700",
+                    "abbreviation": "DOD",
+                    "name": "Department of Defense"
+                },
+                "subtier_agency": {
+                    "subtier_code": "5703",
+                    "abbreviation": "",
+                    "name": "Air Force Operational Test and Evaluation Center "
+                },
+                "office_agency": null
+            },
+            ...
+        ]
+    }
 }
 ```
 ## [CFDA Autocomplete](#usaspending-api-documentation)
@@ -92,8 +92,8 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 
 ```
 {
-	"search_text": "561",
-	"limit": 10
+    "search_text": "561",
+    "limit": 10
 }
 ```
 
@@ -106,15 +106,15 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 
 ```
 {
-	"results": [
-		{
-			"program_number": "561110",
-      			"program_title": "title",
-      			"popular_name": "pop name"
-		},
-		....
+    "results": [
+        {
+            "program_number": "561110",
+                "program_title": "title",
+                "popular_name": "pop name"
+        },
+        ....
 
-	],
+    ],
 
 }
 ```
@@ -141,8 +141,8 @@ This route sends a request to the backend to retrieve funding agencies matching 
 
 ```
 {
-	"search_text": "test",
-	"limit": 10
+    "search_text": "test",
+    "limit": 10
 }
 ```
 
@@ -155,27 +155,27 @@ This route sends a request to the backend to retrieve funding agencies matching 
 
 ```
 {
-	"results": {
-		[
-			{
-				"id": 1301,
-				"toptier_flag": false,
-				"toptier_agency": {
-					"cgac_code": "097",
-					"fpds_code": "9700",
-					"abbreviation": "DOD",
-					"name": "Department of Defense"
-				},
-				"subtier_agency": {
-					"subtier_code": "5703",
-					"abbreviation": "",
-					"name": "Air Force Operational Test and Evaluation Center "
-				},
-				"office_agency": null
-			},
-			...
-		]
-	}
+    "results": {
+        [
+            {
+                "id": 1301,
+                "toptier_flag": false,
+                "toptier_agency": {
+                    "cgac_code": "097",
+                    "fpds_code": "9700",
+                    "abbreviation": "DOD",
+                    "name": "Department of Defense"
+                },
+                "subtier_agency": {
+                    "subtier_code": "5703",
+                    "abbreviation": "",
+                    "name": "Air Force Operational Test and Evaluation Center "
+                },
+                "office_agency": null
+            },
+            ...
+        ]
+    }
 }
 ```
 
@@ -190,8 +190,8 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 
 ```
 {
-	"search_text": "OFFICE ADMINISTRATIVE SER",
-	"limit": 10
+    "search_text": "OFFICE ADMINISTRATIVE SER",
+    "limit": 10
 }
 ```
 
@@ -204,14 +204,14 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 
 ```
 {
-	"results": [
-		{
-			"naics": "561110",
-			"naics_decription": "OFFICE ADMINISTRATIVE SERVICES"
-		},
-		....
+    "results": [
+        {
+            "naics": "561110",
+            "naics_decription": "OFFICE ADMINISTRATIVE SERVICES"
+        },
+        ....
 
-	],
+    ],
 
 }
 ```
@@ -238,13 +238,13 @@ This route sends a request to the backend to retrieve product or service (PSC) c
 
 ```
 {
-	"search_text": "rail"
+    "search_text": "rail"
 }
 ```
 
 ```
 {
-	"search_text": "V213"
+    "search_text": "V213"
 }
 ```
 
@@ -291,8 +291,8 @@ This route sends a request to the backend to retrieve Parent and Recipient DUNS 
 ### Request Example
 ```
 {
-	"search_text": "booz",
-	"limit": 10
+    "search_text": "booz",
+    "limit": 10
 }
 ```
 ### Query Parameters Description
@@ -597,8 +597,8 @@ This route sends a request to the backend to retrieve toptier agency names match
 
 ```
 {
-	"search_text": "test",
-	"limit": 10
+    "search_text": "test",
+    "limit": 10
 }
 ```
 
@@ -611,15 +611,15 @@ This route sends a request to the backend to retrieve toptier agency names match
 
 ```
 {
-	"results": {
-		[
-			{
-				"agency_id": 1,
-				"agency_name": "Department of Justice"
-			}
-			...
-		]
-	}
+    "results": {
+        [
+            {
+                "agency_id": 1,
+                "agency_name": "Department of Justice"
+            }
+            ...
+        ]
+    }
 }
 ```
 
@@ -1043,7 +1043,7 @@ POST a JSON body:
 
 #### Request Parameters Description
 
-* `filters` - *required* - a standard [Search v2 JSON](https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc) filter object
+* `filters` - *required* - a standard [Search v2 JSON](https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation) filter object
 
 ### Response
 
@@ -1192,27 +1192,27 @@ group: how the data is broken up.  ex: `"quarter", "fiscal_year", "month"`
 
 filter: how the awards are filtered.  The filter object is defined here.
 
-https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation
 
 ```
 {
-	"group": "quarter",
-	"filters": {
-	    "award_type_codes": ["A", "B", "03"],
-	    "award_ids": [1, 2, 3],
-	    "award_amounts": [
-		      {
-			"lower_bound": 1000000.00,
-			"upper_bound": 25000000.00
-		      },
-		      {
-			"upper_bound": 1000000.00
-		      },
-		      {
-			"lower_bound": 500000000.00
-		      }
-    	     ],
-	}
+    "group": "quarter",
+    "filters": {
+        "award_type_codes": ["A", "B", "03"],
+        "award_ids": [1, 2, 3],
+        "award_amounts": [
+              {
+            "lower_bound": 1000000.00,
+            "upper_bound": 25000000.00
+              },
+              {
+            "upper_bound": 1000000.00
+              },
+              {
+            "lower_bound": 500000000.00
+              }
+             ],
+    }
 }
 ```
 
@@ -1221,15 +1221,15 @@ https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-loca
 
 ```
 {
-	"group": "quarter"
-	"results": [
-		{
-			"time_period": {"fiscal_year": "2017", "quarter": "3"},
-      			"aggregated_amount": "200000000"
-		},
-		....
+    "group": "quarter"
+    "results": [
+        {
+            "time_period": {"fiscal_year": "2017", "quarter": "3"},
+                "aggregated_amount": "200000000"
+        },
+        ....
 
-	]
+    ]
 }
 ```
 
@@ -1267,7 +1267,7 @@ All Category Options:
 
 `scope`: Scope adds another level of aggregation to category.  The possible scopes are dependent on the category keyword.
 
-`filter`: how the awards are filtered.  The filter object is defined here: [Filter Object](https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location)
+`filter`: how the awards are filtered.  The filter object is defined here: [Filter Object](https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation)
 
 `limit` (**OPTIONAL**):  how many results are returned. Defaults to `10`
 
@@ -1342,16 +1342,16 @@ BODY
 POST <usapending>/api/v2/search/spending_by_category/
 BODY
 {
-	"category": "awarding_agency",
-	"scope": "subagency",
-	"filters": {
-		"time_period": [{
-			"start_date": "2017-10-01",
-			"end_date": "2018-09-30"
-		}]
-	},
-	"limit": 5,
-	"page": 1
+    "category": "awarding_agency",
+    "scope": "subagency",
+    "filters": {
+        "time_period": [{
+            "start_date": "2017-10-01",
+            "end_date": "2018-09-30"
+        }]
+    },
+    "limit": 5,
+    "page": 1
 }
 ```
 
@@ -1866,28 +1866,28 @@ scope: Scope defines what location is used for filtering the aggregated_amount.
 
 filter: how the awards are filtered.  The filter object is defined here.
 
-https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation
 
 
 ```
 {
-	"scope": "place_of_performance",
-	"filters": {
-	    "award_type_codes": ["A", "B", "03"],
-	    "award_ids": [1, 2, 3],
-	    "award_amounts": [
-		      {
-			"lower_bound": 1000000.00,
-			"upper_bound": 25000000.00
-		      },
-		      {
-			"upper_bound": 1000000.00
-		      },
-		      {
-			"lower_bound": 500000000.00
-		      }
-    	     ]
-	}
+    "scope": "place_of_performance",
+    "filters": {
+        "award_type_codes": ["A", "B", "03"],
+        "award_ids": [1, 2, 3],
+        "award_amounts": [
+              {
+            "lower_bound": 1000000.00,
+            "upper_bound": 25000000.00
+              },
+              {
+            "upper_bound": 1000000.00
+              },
+              {
+            "lower_bound": 500000000.00
+              }
+             ]
+    }
 }
 ```
 
@@ -1953,7 +1953,7 @@ field: Defines what award variables are returned.
 
 filter: Defines how the awards are filtered.  The filter object is defined here.
 
-https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation
 
 limit(**OPTIONAL**): how many results are returned
 
@@ -2200,7 +2200,7 @@ This route takes award filters, and returns the number of awards in each award t
 
 filter: Defines how the awards are filtered.  The filter object is defined here.
 
-https://gist.github.com/nmonga91/ba0e172b6d3f2aaf50f0ef1bb5d708bc#recipient-location
+https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation
 
 
 ```
@@ -2350,7 +2350,7 @@ This route sends a request to the backend to retrieve spending data information 
             "code": "036",
             "total": 141781627513.91
         },
-		...
+        ...
     ]
 }
 ```
