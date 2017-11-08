@@ -1859,73 +1859,112 @@ Possible HTTP Status Codes:
 
 **Method:** `POST`
 
-This route takes award filters, and returns spending by state code.
+This route takes award filters, and returns spending by state code, county code, or congressional district code.
 
 ### Request
 scope: Scope defines what location is used for filtering the aggregated_amount.
 
-filter: how the awards are filtered.  The filter object is defined here.
+geo_layer: Defines which geographical level should be returned in the request. Options include: "state", "county", "district"
 
-https://github.com/fedspendingtransparency/usaspending-api/wiki/Search-Filters-v2-Documentation
+geo_layer_filter: Defines a filter for a specific geographic area correlating to the geo_layer. It is a list of strings that are the unique identifiers for the geographic location.
+
+- When `geo_layer` is `"state"` then  `the geo_layer_filters` should be the county `shape_code` ex: `["MN", "WA", "DC"]`. The state is the `state_code`
+- When `geo_layer` is `"county"` then  the `the geo_layer_filters` should be the county `geo_id` ex: `["51041", "51117", "51179"]`. The county `shape_code` is a concatenation of the `state_FIPS_code` + the `county_code`
+- When `geo_layer` is `"district"` then  the geo_layer filters should be the county geo_id ex: `["5109", "5109", "5109"]`. The county `shape_code` is a concatenation of the `state_FIPS_code` + the `congressional_code`
 
 
-```
+```JSON
 {
-    "scope": "place_of_performance",
-    "filters": {
-        "award_type_codes": ["A", "B", "03"],
-        "award_ids": [1, 2, 3],
-        "award_amounts": [
-              {
-            "lower_bound": 1000000.00,
-            "upper_bound": 25000000.00
-              },
-              {
-            "upper_bound": 1000000.00
-              },
-              {
-            "lower_bound": 500000000.00
-              }
-             ]
-    }
+	"scope": "place_of_performance",
+        "geo_layer": "state",
+        "geo_layer_filters":["MN", "WA", "DC"],
+	"filters": {
+	    "award_type_codes": ["A", "B", "03"],
+	    "award_ids": [1, 2, 3],
+	    "award_amounts": [
+		      {
+			"lower_bound": 1000000.00,
+			"upper_bound": 25000000.00
+		      },
+		      {
+			"upper_bound": 1000000.00
+		      },
+		      {
+			"lower_bound": 500000000.00
+		      }
+    	     ]
+	}
 }
 ```
 
 
-### Response (JSON)
+### Response (JSON) - State
 
-```
+```JSON
 {
     "scope": "place_of_performance",
+    "geo_layer": "state",
     "results": [
         {
-            "state_code": "MN",
+            "shape_code": "MN",
+            "display_name": "Minnesota",
             "aggregated_amount": 0
         },
         {
-            "state_code": "WA",
-            "aggregated_amount": -0.02
-        },
-        {
-            "state_code": "LA",
-            "aggregated_amount": 0
-        },
-        {
-            "state_code": "MD",
-            "aggregated_amount": 675909.94
-        },
-        {
-            "state_code": "DC",
+            "shape_code": "DC",
+            "display_name": "District of Columbia",
             "aggregated_amount": 6393118.28
         },
         {
-            "state_code": "VA",
+            "shape_code": "VA",
+            "display_name": "Virginia",
             "aggregated_amount": 73700
         }
     ]
 }
 
 ```
+
+### Response (JSON) - County
+
+```JSON
+{
+    "scope": "place_of_performance",
+    "geo_layer": "county",
+    "results": [
+        {
+            "shape_code": "51041",
+            "display_name": "Chesterfield County",
+            "aggregated_amount": 73700.27
+        }
+    ]
+}
+
+```
+
+### Response (JSON) - Congressional District
+
+```JSON
+{
+    "scope": "place_of_performance",
+    "geo_layer": "district",
+    "results": [
+        {
+            "shape_code": "5109",
+            "display_name": "VA-09",
+            "aggregated_amount": 47283.82
+        }
+    ]
+}
+
+```
+
+### Response Fields
+* `scope`: Choices are `place_of_performance` or `recipient_location` based on user's request
+* `geo_layer`: Choices are `state`, `country`, or `district`  that is based on user's request 
+* `shape_code`: Unique identifier used for mapping that is based on the `geo_layer`
+* `display_name`: Display name for `shape code` for labels on map
+* `aggregated_amount`: Sum of `federal_action_obligation` from the filtered transactions 
 
 ### Errors
 Possible HTTP Status Codes:
@@ -1937,7 +1976,6 @@ Possible HTTP Status Codes:
   "detail": "Sample error message"
 }
 ```
-
 ### Other Search Filters
 https://github.com/fedspendingtransparency/usaspending-website/wiki/Award-Search-Visualizations
 
