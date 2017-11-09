@@ -29,3 +29,14 @@ These are nightly updates from broker executed by running `python manage.py load
 - `python manage.py fix_locations --only-final-transactions` - To save time, only checks and fixes location data related to the most recent transaction for each award.  This is the location information that is surfaced from the Awards page.
 
 At present `fix_locations` only affects contract data, not assistance data.  
+
+## Subawards
+
+Branch: `feature-fsrs-loader`
+Command to initiate: `python manage.py load_fsrs`
+
+Notes:
+* This needs a migration to run if it has not already, as it alters the `Subaward` Django model to remove its dependencies on Submission data. To run migrations: `python manage.py migrate` (generic migration command)
+* Initial run should load _everything_ since the `subaward` starts out empty.
+* Subsequent loads should only pull in new data based on the what the highest `broker_award_id` that we currently have. It will get everything larger than that ID (which is a primary key for the broker).
+* This needs to be incorporated into our data loading cadence in addition to daily Award data.
