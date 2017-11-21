@@ -86,7 +86,7 @@ This route sends a request to the backend to retrieve awarding agencies matching
 
 **Method:** `POST`
 
-This route sends a request to the backend to retrieve award IDs matching the specified search text.
+This route sends a request to the backend to retrieve CFDA programs matching the specified search text.
 
 ### Request example
 
@@ -99,7 +99,7 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 
 ### Request Parameters Description
 
-* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
+* `search_text` - **required** - a string that contains the search term(s) on which to search for the CFDA programs
 * `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
 
 ### Response (JSON)
@@ -184,7 +184,7 @@ This route sends a request to the backend to retrieve funding agencies matching 
 
 **Method:** `POST`
 
-This route sends a request to the backend to retrieve award IDs matching the specified search text.
+This route sends a request to the backend to retrieve NAICS objects matching the specified search text.
 
 ### Request example
 
@@ -197,7 +197,7 @@ This route sends a request to the backend to retrieve award IDs matching the spe
 
 ### Request Parameters Description
 
-* `search_text` - **required** - a string that contains the search term(s) on which to search for the award IDs
+* `search_text` - **required** - a string that contains the search term(s) on which to search for the NAICS objects
 * `limit` - **optional** - an integer representing the number of desired entries per budget title type. It can be an integer or a string representation of an integer. Defaults to 10.
 
 ### Response (JSON)
@@ -637,7 +637,7 @@ Possible HTTP Status Codes:
 ## [Award Spending Award Category](#usaspending-api-documentation)
 **Route**: `/api/v2/award_spending/award_category`
 
-**Retrieve Award Spending Amounts for all Award Category with Respective Top Tier and Sub Tier Agencies**
+Retrieve Award Spending Amounts for all Award Category with Respective Top Tier and Sub Tier Agencies
 
 **Method**: `GET`
 
@@ -703,7 +703,7 @@ Possible HTTP Status Codes:
 ## [Award Spending Recipient](#usaspending-api-documentation)
 **Route**: `/api/v2/award_spending/recipient`
 
-**Retrieve Award Spending Amounts for all Recipients with Respective Top Tier and Sub Tier Agencies**
+Retrieve Award Spending Amounts for all Recipients with Respective Top Tier and Sub Tier Agencies
 
 **Method**: `GET`
 
