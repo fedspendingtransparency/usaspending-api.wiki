@@ -215,12 +215,12 @@ Request parameter description:
 **Example Request:**
 ```
 {
-	"legal_entities": [1, 2, 3]
+	"recipient_search_text": ["D12345678"]
 }
 ```
 
 Request parameter description:
-* `legal_entities` (List) : Top level key name for filter. Contains list of database IDs corresponding to Legal Entities. List will contain positive integers.
+* `recipient_search_text` (List) : Top level key name for filter. Contains list of search inputs the user has provided to be used to filter results in all visualizations. (**must** not exceed a length of 1 item)
 
 ## Recipient Scope
 
