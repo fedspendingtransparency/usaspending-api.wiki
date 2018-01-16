@@ -2457,7 +2457,7 @@ order (**OPTIONAL**): Optional parameter indicating what direction results shoul
 {
   "filters": {
        "keyword": "Booz Allen",
-       "transaction_type" : "Contracts" || "Grants" || "Direct Payments" || "Loans" || "Other"
+       "award_type_codes" : ["10"],
        },
   "fields": ["Award ID", "Recipient Name", "Action Date", "Transaction Amount", "Awarding Agency", "Awarding Sub Agency", "Award Type", "Funding Agency", "Funding Sub Agency", "Mod"],
   "sort": "Recipient Name",
