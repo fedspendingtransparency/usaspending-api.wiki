@@ -2516,15 +2516,8 @@ Possible HTTP Status Codes:
 * 400 : Missing parameters or limit is not a valid, positive integer
 * 500 : All other errors
 
-```
-{
-  "detail": "Sample error message"
-}
-```
-
-
-## [Spending by Transaction Count](#spending-by-transaction-count)
-**Route:** `/api/v2/search/spending_by_transaction_count/`
+## [Spending by Transaction Count](#transaction-count)
+**Route:** `/api/v2/search/transaction_sum/`
 
 **Method:** `POST`
 
