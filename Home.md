@@ -29,6 +29,7 @@
 | [/api/v2/search/transaction_spending_summary/](#transaction-spending-summary) |
 | [/api/v2/search/spending_by_transaction/](#spending-by-transaction) |
 | [/api/v2/search/spending_by_transaction_count/](#spending-by-transaction-count) |
+| [/api/v2/search/transaction_sum/](#transaction-sum) |
 
 
 ## [Common Filter Object](#usaspending-api-documentation)
@@ -2554,6 +2555,48 @@ keyword: search-phrase user submitted to search on
         "contracts": 0,
         "direct_payments": 1,
         "other": 0
+    }
+}
+```
+
+### Errors
+Possible HTTP Status Codes:
+* 400 : Missing parameters or limit is not a valid, positive integer
+* 500 : All other errors
+
+```
+{
+  "detail": "Sample error message"
+}
+
+## [Transaction Sum](#spending-by-transaction-count)
+**Route:** `/api/v2/search/transaction_sum/`
+
+**Method:** `POST`
+
+This route takes keyword search fields, and returns the fields of the searched term.
+
+### Request
+field: Defines what award variables are returned.
+
+keyword: search-phrase user submitted to search on
+
+```
+{
+    "filters": {
+        "keyword": "DOD"
+    }
+}
+```
+
+### Response (JSON)
+
+```
+{
+    "results": {
+        "transaction_sum": {
+            "value": 2123391.470062971
+        }
     }
 }
 ```
