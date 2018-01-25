@@ -2517,7 +2517,7 @@ Possible HTTP Status Codes:
 * 500 : All other errors
 
 ## [Spending by Transaction Count](#transaction-count)
-**Route:** `/api/v2/search/transaction_sum/`
+**Route:** `/api/v2/search/spending_by_transaction_count/`
 
 **Method:** `POST`
 
