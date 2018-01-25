@@ -2551,13 +2551,11 @@ keyword: search-phrase user submitted to search on
     }
 }
 ```
-```
+
 ### Errors
 Possible HTTP Status Codes:
 * 400 : Missing parameters or limit is not a valid, positive integer
 * 500 : All other errors
-
-```
 
 ## [Transaction Sum](#transaction-sum)
 **Route:** `/api/v2/search/spending_by_transaction_count/`
