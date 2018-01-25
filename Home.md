@@ -2551,7 +2551,7 @@ keyword: search-phrase user submitted to search on
     }
 }
 ```
-
+```
 ### Errors
 Possible HTTP Status Codes:
 * 400 : Missing parameters or limit is not a valid, positive integer
