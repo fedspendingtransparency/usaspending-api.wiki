@@ -2565,10 +2565,6 @@ Possible HTTP Status Codes:
 * 500 : All other errors
 
 ```
-{
-  "detail": "Sample error message"
-}
-
 
 ## [Transaction Sum](#transaction-sum)
 **Route:** `/api/v2/search/spending_by_transaction_count/`
