@@ -55,3 +55,6 @@ https://gist.github.com/catherinedevlin/eed19de0d9193cfff1f17f2f85d73bd9
 
 ## /v2/download/count
 https://gist.github.com/kevinli-work/478bb9645e260a9f6c6ced443bd3e3bb
+
+## /api/v2/federal_accounts/<PK>/fiscal_year_snapshot/<FY?>
+https://gist.github.com/catherinedevlin/4d26ba73a6ae7a013bbb565f99bdb053
