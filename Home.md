@@ -2268,7 +2268,8 @@ This route sends a request to the backend to retrieve spending data information 
 {
     "type": "agency",
     "filters": {
-        "fy": "2017"
+        "fy": "2017",
+        "quarter": "2"
     }
 }
 ```
@@ -2278,7 +2279,11 @@ This route sends a request to the backend to retrieve spending data information 
   `explorer types` - *budget_function*, *budget_subfunction*, *federal_account*, *program_activity*, *object_class*, *recipients*, *awards*, *agency*
 
 **filters** - `optional` - integer or string index values to filter explorers on.
-  `filter options` - *budget_function*, *budget_subfunction*, *federal_account*, *program_activity*, *object_class*, *recipient*, *award*, *agency*, *fy*
+  `filter options` - *budget_function*, *budget_subfunction*, *federal_account*, *program_activity*, *object_class*, *recipient*, *award*, *agency*, *fy*, *quarter*
+
+#### Note:
+- If fy is not provided in the filters, no results are returned
+- If quarter is not provided in the filters but fy is, the last completed quarter of that fy is returned.
 
 ### Response (JSON)
 
@@ -2338,14 +2343,19 @@ This route sends a request to the backend to retrieve spending data information 
 
 Possible HTTP Status Codes:
 
-- 400 : Missing parameters
+- 400 : Missing parameters, invalid fy or combination of fy and quarter
 
 - 500 : All other errors
 
-**Sample Error**
+**Sample Errors**
 ```
 {
     "details": "Incorrect fiscal year format, should be four digit year: YYYY"
+}
+```
+```
+{
+    "details": "Requested fiscal year and quarter must have been completed 45 days or more prior to the current date."
 }
 ```
 
