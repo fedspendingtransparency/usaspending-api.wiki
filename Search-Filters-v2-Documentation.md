@@ -276,7 +276,7 @@ Request parameter description:
 ```
 
 Request Parameter Description:
-* `recipient_type_names` (List) : Top level key name for filter. Contains list of strings corresponding to drop down selections. Lowest level selections are passed here. For example, if "Business" is selected at the top level, then the list would contains all selections within "Business": ["Small Business", "Other than Small Business"].
+* `recipient_type_names` (List) : Top level key name for filter. Contains list of strings corresponding to drop down selections. Top or lower level selections are passed here.
 
 ## Award Type
 
