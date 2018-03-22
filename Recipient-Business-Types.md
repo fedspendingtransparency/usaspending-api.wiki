@@ -1,5 +1,3 @@
-# Recipent/Business Types
-
 ### Business (For-Profit)
 |Business Type|API Response|
 |:------------|:-----------|
