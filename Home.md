@@ -1,6 +1,9 @@
 # USASpending API Documentation
+API Endpoint documentation can be found in the repo, using the path usaspending-api/usaspending_api/api_docs/api_documentation/
 
-| Available Endpoints |
+
+
+| Available Wiki |
 | ------------------- |
 |[Common Filter Object](#common-filter-object) |
 | [/api/v2/autocomplete/awarding_agency/](#awarding-agency-autocomplete) |
