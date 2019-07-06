@@ -1,0 +1,1 @@
+[Elasticsearch](https://en.wikipedia.org/wiki/Elasticsearch) is used by usaspending-api to populate [autocomplete results for city values](/fedspendingtransparency/usaspending-api/wiki/city-search-autocomplete) as of 7/5/2019, with the eventual goal of moving many other searches over in order to decrease response times. 
