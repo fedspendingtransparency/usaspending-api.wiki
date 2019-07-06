@@ -3,7 +3,7 @@ The [advanced searches](Advanced-Search) allows filtering on [country, state, an
 When multiple levels of filtering are specified, filters are applied with AND logic within a filter, and OR logic between them. For example, `"place_of_performance_locations":[{"country":"USA","state":"AL"},{"country":"USA","state":"AK","city":"ANCHORAGE"}]}` contains two location filters. The first will select anything with a place of performance state of Alabama. The second will select anything with a place of performance state of Alaska AND a place of performance city of Anchorage. All results that match one filter or the other will be returned. 
 
 ## Scope
-* Can be either Place of Performance or Recipient Location. The same search can filter on both criteria, returning only results that match both.
+* 
 
 ## Country
 * Any value in the database with no value for country code will be updated to "USA" by the [materialized views](Materialized-Views). This does NOT apply to country names, but country names are not used for filtering.
