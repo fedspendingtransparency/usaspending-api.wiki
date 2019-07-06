@@ -3,3 +3,5 @@ The "Advanced Search" page of [USAspending-website](/fedspendingtransparency/usa
 * [spending_over_time](https://api.usaspending.gov/api/v2/search/spending_over_time) for the "time" tab, backed by
 * [spending_by_geography](https://api.usaspending.gov/api/v2/search/spending_by_geography) for the "map" tab, backed by the summary_transaction_geo_view materialized view
 * [spending_by_category](https://api.usaspending.gov/api/v2/search/spending_by_category) for the "categories" tab, backed by the 
+
+Every search uses the same set of [search filters](Search-Filters)
