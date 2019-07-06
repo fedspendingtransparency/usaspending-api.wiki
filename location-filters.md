@@ -3,6 +3,7 @@ The [advanced search endpoint](https://api.usaspending.gov/api/v2/search/spendin
 ## Country
 * Any value in the database with no value for country code will be updated to "USA" by the [materialized views](materialized-views). This does NOT apply to country names, but country names are not used for filtering.
 * "FOREIGN" is used as a sentinel value to filter for anything other than the United States
+* It IS possible to search on country without specifying any other location values
 
 ## City 
-* Despite [autocomplete functionality for city](city-search-autocomplete) running off of (Elasticsearch)[Elasticsearch), filtering for city in the advanced search is done via the 
+* Despite [autocomplete functionality for city](city-search-autocomplete) running off of (Elasticsearch)[Elasticsearch), filtering for city in the advanced search is done via the city_name column of [universal_awards_matview](/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/database_scripts/matview_generator/universal_award_matview.json)
