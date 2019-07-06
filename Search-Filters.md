@@ -22,6 +22,7 @@ Available filters are in the order they appear on the Search & Download Page.
 | [Standard Location Object - Applies to multiple filters](#standard-location-object) |
 | [Keyword Search](#keyword-search) |
 | [Time Period](#time-period) |
+| [Location Filters](Location-Filters) |
 | [Place of Performance Scope](#place-of-performance-scope) |
 | [Place of Performance Location](#place-of-performance-location) |
 | [Agencies](#agencies-awardingfunding-agency) |
