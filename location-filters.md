@@ -20,4 +20,4 @@ When multiple levels of filtering are specified, filters are applied with AND lo
 * 
 
 ## City 
-* Despite [autocomplete functionality for city](city-search-autocomplete) running off of (Elasticsearch)[Elasticsearch), filtering for city in the advanced search is done via the city_name column of [universal_awards_matview](/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/database_scripts/matview_generator/universal_award_matview.json)
+* Despite [autocomplete functionality for city](city-search-autocomplete) running off of [Elasticsearch](Elasticsearch), filtering for city in the advanced search is done via the city_name column of [universal_awards_matview](/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/database_scripts/matview_generator/universal_award_matview.json)
