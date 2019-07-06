@@ -1,4 +1,4 @@
-The [advanced search endpoint](https://api.usaspending.gov/api/v2/search/spending_by_award) allows filtering on [country, state, and one of either county, city, or congressional district](/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/awards/v2/filters/location_filter_geocode.py), within a specified scope: 
+The [advanced search endpoint](https://api.usaspending.gov/api/v2/search/spending_by_award) allows filtering on [country, state, and one of either county, city, or congressional district](/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/awards/v2/filters/location_filter_geocode.py), within a specified scope. All values are filtered by AND logic unless stated otherwise.
 
 ## Scope
 * Can be either Place of Performance or Recipient Location. The same search can filter on both criteria, returning only results that match both.
