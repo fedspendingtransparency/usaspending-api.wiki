@@ -6,7 +6,7 @@ When multiple levels of filtering are specified, filters are applied with AND lo
 * Can be either Place of Performance or Recipient Location. The same search can filter on both criteria, returning only results that match both.
 
 ## Country
-* Any value in the database with no value for country code will be updated to "USA" by the [materialized views](Vaterialized-Views). This does NOT apply to country names, but country names are not used for filtering.
+* Any value in the database with no value for country code will be updated to "USA" by the [materialized views](Materialized-Views). This does NOT apply to country names, but country names are not used for filtering.
 * "FOREIGN" is used as a sentinel value to filter for anything other than the United States
 * It IS possible to search on country without specifying any other location values
 
