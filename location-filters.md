@@ -1,0 +1,8 @@
+The [advanced search endpoint](https://api.usaspending.gov/api/v2/search/spending_by_award) allows filtering on [country, state, and one of either county, city, or congressional district](/fedspendingtransparency/usaspending-api/blob/dev/usaspending_api/awards/v2/filters/location_filter_geocode.py). 
+
+## Country
+* Any value in the database with no value for country code will be updated to "USA" by the [materialized views](materialized-views). This does NOT apply to country names, but country names are not used for filtering.
+* "FOREIGN" is used as a sentinel value to filter for anything other than the United States
+
+## City 
+* Despite [autocomplete functionality for city](city-search-autocomplete) running off of (Elasticsearch)[Elasticsearch), filtering for city in the advanced search is done via the 
