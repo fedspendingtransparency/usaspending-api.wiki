@@ -4,7 +4,7 @@ It is possible to use transactions to create the award object by adhereing to nu
 
 ## Technical Definition
 
-There are specific transaction fields used to determine award uniqueness and they are different between FPDS (procurement) and FABS (assistance). It was decided to combine the fields into a string which can be used as a deterministic unique field.
+There are specific transaction fields used to determine award uniqueness and they are different between [FPDS](FPDS) (aka procurement) and [FABS](FABS) (aka assistance). It was decided to combine the fields into a string which can be used as a deterministic unique field.
 The field is called `unique_award_key` in Broker and `generated_unique_award_id` is USAspending. A future technical improvement will have USAspending rename the field to match Broker.
 
 When combining the fields, order is very important. To ensure that no collisions occur between awards from different systems, a prefix was included. The prefixes are partially used to help differentiate the different award types within procurement and assistance types.
