@@ -1,1 +1,1 @@
-[Home](usaspending-api/wiki)
+[Home](/)
