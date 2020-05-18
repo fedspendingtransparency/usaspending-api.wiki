@@ -1,4 +1,4 @@
-[HOME](/fedspendingtransparency/usaspending-api/wiki)
+[Home](/fedspendingtransparency/usaspending-api/wiki)
 
 [Project Structure](/fedspendingtransparency/usaspending-api/wiki/Project-Structure)
 
