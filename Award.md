@@ -76,10 +76,10 @@ A number of fields are derived. Below is a table describing the values stored in
 | certified_date | Latest transaction's `action_date` | Source | USAspending ETL |
 | create_date | Datetime field when the record was created in the awards table | Info | Django ORM |
 | update_date | Datetime field when the record last modified in the awards table | Info | Django ORM |
-| total_subaward_amount | Sum of `amount` of all Sub-Awards listing this award as its Prime | Derived | USAspending ETL |
-| subaward_count | Count of all Sub-Awards listing this award as its Prime | Derived | USAspending ETL |
-| awarding_agency_id | FK to the `agency` table, copied from latest transaction | Postgres field | USAspending ETL |
-| funding_agency_id | FK to the `agency` table, copied from latest transaction | Postgres field | USAspending ETL |
+| total_subaward_amount | Sum of `amount` of all [Sub-Awards](Sub-Award) listing this award as its Prime | Derived | USAspending ETL |
+| subaward_count | Count of all [Sub-Awards](Sub-Award) listing this award as its Prime | Derived | USAspending ETL |
+| awarding_agency_id | FK to the [agency](Agency) table, copied from latest transaction | Postgres field | USAspending ETL |
+| funding_agency_id | FK to the [agency](Agency) table, copied from latest transaction | Postgres field | USAspending ETL |
 | earliest_transaction_id | FK to the `transaction_normalized` table, copied from earliest transaction | Postgres field | USAspending ETL |
 | latest_transaction_id | FK to the `transaction_normalized` table, copied from latest transaction | Postgres field | USAspending ETL |
 | place_of_performance_id | FK to the `references_location` table, copied from latest transaction | Postgres field | USAspending ETL |
