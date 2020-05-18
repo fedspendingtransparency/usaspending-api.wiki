@@ -1,5 +1,5 @@
 # What is an "Award" anyway?
-The data from source systems are transactions, not awards.
+The data from source systems are [transactions](Transaction), not awards.
 It is possible to use transactions to create the award object by adhereing to nuanced logic when combining transactions (which transactions to combine, what values to use from different records, etc.) and how they are combined.
 
 ## Technical Definition
