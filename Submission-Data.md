@@ -1,5 +1,5 @@
 # Data Ingest Process
-Data is submitted to [the DATA Act Broker](/broker) in the form of [FABS](/fabs) and [DABS](/dabs) submissions. When a Broker user makes a [DABS](/dabs) submission, it contains the following files:
+Data is submitted to [the DATA Act Broker](/broker) in the form of [FABS](./fabs) and [DABS](/dabs) submissions. When a Broker user makes a [DABS](/dabs) submission, it contains the following files:
 * [File A](/file-a)
 * [File B](/file-b)
 * [File C](/file-c)
