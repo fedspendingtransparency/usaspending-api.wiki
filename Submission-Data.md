@@ -8,6 +8,6 @@ Data is submitted to [the DATA Act Broker](Broker) in the form of [FABS](FABS) a
 * [File E](File-E)
 * [File F](File-F)
 
-These files are not passed into USA Spending directly, but converted to a series of database tables that USA Spending's nightly data load accesses directly. USA Spending's loader then transfers them to USA Spending's Postgres schema, currently modeled as [awards](Award) and [transactions](Transaction). 
+These files are not passed into USAspending directly, but converted to a series of database tables that USAspending's nightly data load accesses directly. USAspending's loader then transfers them to USAspending's Postgres schema, currently modeled as [awards](Award) and [transactions](Transaction). 
 
 To improve search performance, the Postgres data is then loaded into and [Elasticsearch](Elasticsearch) index.
