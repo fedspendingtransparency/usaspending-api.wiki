@@ -9,7 +9,7 @@ Submissions should load into USAspending after any dependent data changes are lo
 Submissions are for the most part copied over verbatim from Broker database tables that store valid File A/B/C data to USAspending database tables. File A data should be loaded before File B data, and File B data before File C data, because of cross-references in the data.
 
 Some discrete quarterly deltas from an agency's last submission are calculated during load. Submissions that are found to already be loaded are deleted in USAspending before they are loaded. All subsequent discrete quarterly values that were derived from prior quarters that are within the same fiscal year and "downstream" (later) than the reloaded submission will have their values re-derived.
-- **TODO: this only seems to exist for File B data, not File A, and even for File B, it is called before the submission is deleted and before the new submission is loaded. Does this do anything?**
+- **TODO: this only seems to exist for File B data, not File A, and even for File B, it is called before the submission is deleted and before the new submission is loaded. Does this do anything? Also File C has FYTD cumulative balances too. Why do we not derive quarterly values for it?**
 
 **ETL Source -> Destination**
 | Data | Broker Source | USAspending Destination |
