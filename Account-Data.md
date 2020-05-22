@@ -8,7 +8,7 @@ This DABS data is a comprehensive look at account balances for [Federal Accounts
 Collectively, this DABS data coming from broker is referred to in the USAspending application as "**account data**", and distinguished from but related to ["**award data**"](Award-Data).
 
 # DABS Ingest Process
-USAspending runs an automated process referred to as "the submission loader" on a daily basis to acquire any new DABS data that Broker users have _published_. The submissions on the Broker side must be in a "published" state in order for USAspending to consume them. 
+USAspending runs an automated process referred to as ["the submission loader"](Submission-Loader) on a daily basis to acquire any new DABS data that Broker users have _published_. The submissions on the Broker side must be in a "published" state in order for USAspending to consume them. 
 
 The USAspending.gov website does not display a published submission's data however until that submissions reporting window has closed. Those DATA Act Reporting Dates are published on the [Data Transparency "Resources" page](https://fiscal.treasury.gov/data-transparency/resources.html)
 
