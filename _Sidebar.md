@@ -1,6 +1,6 @@
 - [Home](/fedspendingtransparency/usaspending-api/wiki)
 - [The DATA Act](/fedspendingtransparency/usaspending-api/wiki/The-DATA-Act)
-- _**Data**_
+- [Data](/fedspendingtransparency/usaspending-api/wiki/Data)
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data)
     - [Submission Loader](/fedspendingtransparency/usaspending-api/wiki/Submission-Loader)
   - [Award Data](/fedspendingtransparency/usaspending-api/wiki/Award-Data)
