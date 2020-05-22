@@ -36,4 +36,4 @@ Submissions are loaded from Broker based on the following criteria:
 * `published` (status 2) or `updated` (status 3) as indicated by the `submission.publish_status_id` column.
 * "Certified" as indicated by the submission identifier's presence in the Broker `certify_history` table.
 
-Missing submissions are identified by their absence from USAspending's `submission_attributes` table.  Updated submissions are identified by their `update_date` being less than Broker's maximum `certify_history.certified_date` for the submission.  Submissions can be certified multiple times if their data are re-submitted for corrections thus ending up with multiple certifications and multiple certification dates.
+Missing submissions are identified by their absence from USAspending's `submission_attributes` table.  Updated submissions are identified by their `update_date` being earlier than Broker's maximum `certify_history.certified_date` for the submission.  Submissions can be certified multiple times if their data are re-submitted for corrections causing them to end up with multiple certification dates.
