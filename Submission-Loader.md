@@ -1,6 +1,11 @@
 # Purpose
 This page explains how the "submission loader" ingests [DABS](Account-Data) data from [Broker](Broker) on a daily basis. 
 
+# Executive Summary
+The submission loader runs nightly, extracting _published_ (used to be "certified") [DABS](Account-Data) from Broker using `SQL` and loading that data into USAspending tables by saving Django ORM objects. 
+
+Submissions that are found to already be loaded are deleted in USAspending before they are loaded. 
+
 # Execution Model
 The submission loader uses Python code, structured in a custom [Django management command](https://docs.djangoproject.com/en/2.2/ref/django-admin/) using `manage.py` that effectively makes it an executable python script. The loader is run as a step in the USAspending "Nightly Pipeline", executed by Jenkins. Its step is executed as the very last step that pulls data from Broker, after [award data](Award-Data), subaward data, and various other reference data sets are updated.
 
