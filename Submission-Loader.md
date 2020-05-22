@@ -4,9 +4,7 @@ This page explains how the "submission loader" ingests [DABS](Account-Data) data
 ## Executive Summary
 The submission loader runs nightly, extracting _published_ (used to be "certified") [DABS](Account-Data) from Broker using `SQL` and loading that data into USAspending tables by saving Django ORM objects. 
 
-Submissions that are found to already be loaded are deleted in USAspending before they are loaded. 
-
-Test table
+Submissions that are found to already be loaded are deleted in USAspending before they are loaded. All subsequent discrete quarterly values that were derived from prior quarters that are within the same fiscal year and "downstream" (later) than the reloaded submission will have their values re-derived.
 
 **ETL Source -> Destination**
 | Data | Broker Source | USAspending Destination |
@@ -24,5 +22,13 @@ The submission loader uses Python code, structured in a custom [Django managemen
 The major steps to _extract_ data from Broker are performed in SQL, using the Python `psycopg2` library and a connection to the Broker Postgres databases. This data is turned into python dictionaries which are loaded row-by-row into the USAspending database by instantiating Django model objects from the Broker data dicts, and performing save operations using the Django ORM. 
 
 The major step to load the data from Broker to USAspending is run under a `@transaction.atomic` decorator, which should allow rollbacks of the entire submission load if any errors occur.
+
+## Derived or Summarized Data
+_This section covers any data in USAspending that is (re)calculated from the raw Broker data loaded, or otherwise summarized (rolled-up sum, average, etc.)._
+
+### Deriving Discrete Quarterly Activity
+This is done so that we can measure the increase or decrease in budget, obligations, or outlays from one quarter to the next. 
+
+As submission data is loaded, the cumulative balances in USSGL fields are loaded, and then discrete quarterly values for those fields are derived and stored in a second `*_quarterly` table by taking the difference of two subsequent cumulative quarters for an Agency, within the same fiscal year. 
 
 SEE ALSO: [load_multiple_submissions](load_multiple_submissions), [load_submission](load_submission)
