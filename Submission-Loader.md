@@ -4,7 +4,9 @@ This page explains how the "submission loader" ingests [DABS](Account-Data) data
 ## Executive Summary
 The submission loader runs nightly, extracting _published_ (used to be "certified") [DABS](Account-Data) from Broker using `SQL` and loading that data into USAspending tables by saving Django ORM objects. 
 
-Submissions that are found to already be loaded are deleted in USAspending before they are loaded. All subsequent discrete quarterly values that were derived from prior quarters that are within the same fiscal year and "downstream" (later) than the reloaded submission will have their values re-derived.
+Submissions should load into USAspending after any dependent data changes are loaded, including the Broker [award data](Award-Data), which may create `award` records to be linked to, as well as reference data that the incoming data may refer to.
+
+Submissions are for the most part copied over verbatim from Broker database tables that store valid File A/B/C data to USAspending database tables. Some discrete quarterly deltas from an agency's last submission are calculated during load. Submissions that are found to already be loaded are deleted in USAspending before they are loaded. All subsequent discrete quarterly values that were derived from prior quarters that are within the same fiscal year and "downstream" (later) than the reloaded submission will have their values re-derived.
 - **TODO: this only seems to exist for File B data, not File A, and even for File B, it is called before the submission is deleted and before the new submission is loaded. Does this do anything?**
 
 **ETL Source -> Destination**
