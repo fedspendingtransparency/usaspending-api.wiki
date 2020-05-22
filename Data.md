@@ -10,3 +10,7 @@ Largely, data in USAspending can be bucketed as
 **Award Data** and **Account Data** both deal with Government spending, however they are at either ends of the Government fiscal process.
 - [**Award Data**](Award-Data) is the _"promise to pay"_. It is the part of government spending where agreements are made, as either a contract procurement or assistance (grant/loan/insurance). This promise or agreement cannot be made unless an Agency can guarantee they have the funding (["Budget Authority"](https://www.usaspending.gov/#/?glossary=budget-authority)) to do so.
 - [**Account Data**](Account-Data) tracks the _"payout"_ to recipients. This is where money leaves the Federal Account and changes hands. It is an _accounting_ of the balances of accounts that fund contracts/assistance, and to which awards/programs/"things" that money was disbursed.
+
+These different domains of Government spending have different focus areas, and therefore track different data elements in their systems at different granularities. 
+- The "Procurement" side, dealing with award data, is highly regulated to the point of tracking every changes to contract/assistance, and a great deal of metadata about the award transactions so analysis can be done on who the Government does business with
+- The "Accounting" side is very focused on balancing the books and watching the flow of money
