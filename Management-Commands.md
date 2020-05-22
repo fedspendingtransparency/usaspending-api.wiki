@@ -1,0 +1,1 @@
+Over the years, the USAspending development team has generated many tools and ETL processes that help us to manage the project and support ETL processes.  Most of these are implemented as Django Management Commands that are executed using the Django `manage.py` entry point.
