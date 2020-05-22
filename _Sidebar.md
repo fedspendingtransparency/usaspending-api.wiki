@@ -3,7 +3,7 @@
 - _**Data**_
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data)
     - [Submission Loader](/fedspendingtransparency/usaspending-api/wiki/Account-Data)
-  - [Award Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data)
+  - [Award Data](/fedspendingtransparency/usaspending-api/wiki/Award-Data)
 - [Project Structure](/fedspendingtransparency/usaspending-api/wiki/Project-Structure)
 - [Release Notes](/fedspendingtransparency/usaspending-website/wiki)
 - [Resources](Resources)
