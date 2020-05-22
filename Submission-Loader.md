@@ -6,14 +6,16 @@ The submission loader runs nightly, extracting _published_ (used to be "certifie
 
 Submissions that are found to already be loaded are deleted in USAspending before they are loaded. 
 
+Test table
+
 **ETL Source -> Destination**
 | Data | Broker Source | USAspending Destination |
 | :--- | :--- | :--- |
 | Submission Metadata | `certify_history` | `submission_attributes` |
 | Submission | `submission` | `submission_attributes` |
-| File A | tbd | `appropriation_account_balances_quarterly` | 
-| File B | tbd | `financial_acconts_by_program_activity_object_class`, `tas_program_activity_object_class_quarterly` |
-| File C | `certified_award_financial` | `financial_accounts_by_awards` |
+| File A | `certified_appropriation` | `appropriation_account_balances` (FYTD TAS balances for budget/obligations/outlays), `appropriation_account_balances_quarterly` (discrete TAS balances for budget/obligations/outlays for quarter = difference between last quarter and this in same FY)| 
+| File B | `certified_object_class_program_activity` | `financial_accounts_by_program_activity_object_class` (FYTD TAS+OC+PA balances for obligations/outlays), `tas_program_activity_object_class_quarterly` (discrete TAS+PA+OC balances for quarter = difference between last quarter and this in same FY) |
+| File C | `certified_award_financial` | `financial_accounts_by_awards` (TAS+PA+OC+Award obligations/outlays) |
 
 ## Execution Model
 The submission loader uses Python code, structured in a custom [Django management command](https://docs.djangoproject.com/en/2.2/ref/django-admin/) using `manage.py` that effectively makes it an executable python script. The loader is run as a step in the USAspending "Nightly Pipeline", executed by Jenkins. Its step is executed as the very last step that pulls data from Broker, after [award data](Award-Data), subaward data, and various other reference data sets are updated.
