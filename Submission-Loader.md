@@ -27,7 +27,7 @@ The major step to load the data from Broker to USAspending is run under a `@tran
 `load_multiple_submissions` accepts three command line arguments:
 * `fy` is a required positional argument that restricts the search for new/updated submissions to a single fiscal year.
 * `quarter` is a required positional argument that restricts the search for new/updated submissions to a single fiscal quarter.
-* `--safe` is an optional switch that causes the loader to only list out submissions to be loaded.  No data are created or updated when this switch is supplied.
+* `--safe` is an optional switch that causes the loader to only lists out submissions that are to be loaded.  No data are created or updated when this switch is supplied.
 
 Submissions are loaded from Broker based on the following criteria:
 * `submission.reporting_fiscal_year` for the fiscal year indiciated by the `fy` command line argument.
