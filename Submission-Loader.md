@@ -23,6 +23,8 @@ Some discrete quarterly deltas from an agency's last submission are calculated d
 ## Execution Model
 The submission loader uses Python code, structured in a custom [Django management command](https://docs.djangoproject.com/en/2.2/ref/django-admin/) using `manage.py` that effectively makes it an executable python script. The loader is run as a step in the USAspending "Nightly Pipeline", executed by Jenkins. Its step is executed as the very last step that pulls data from Broker, after [award data](Award-Data), subaward data, and various other reference data sets are updated.
 
+Jenkins directly calls the [load_multiple_submissions](load_multiple_submissions) Django management command with **HARDCODED** fiscal years and quarters that must be updated annually.  [load_multiple_submissions](load_multiple_submissions) is then responsible for calling [load_submission](load_submission) once per new/updated submission.
+
 ### Data Access
 The major steps to _extract_ data from Broker are performed in SQL, using the Python `psycopg2` library and a connection to the Broker Postgres databases. This data is turned into python dictionaries which are loaded row-by-row into the USAspending database by instantiating Django model objects from the Broker data dicts, and performing save operations using the Django ORM. 
 
