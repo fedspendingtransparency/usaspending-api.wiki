@@ -3,8 +3,6 @@ An "award" is not a distinct data entity coming from any authoritative system th
 
 The concept of an [Award](Award) exists in Government accounting, and its constituent elements are present in [DABS](Account-Data) `File C`. USAspending identifies two broad categories of awards: (1) contracts, and (2) assistance. Official Government systems track the activity under an "award" as [transactions](https://www.usaspending.gov/#/?glossary=transaction), and USAspending groups together like-transactions into a single `Award`. USAspending maintains a `many-to-one` relationship of `transaction`-to-`award`.
 
-_[Further details on Award data here](https://github.com/fedspendingtransparency/data-act-documentation/blob/master/usaspending_api/what-is-an-award.md)_. 
-
 # Award Data Sources
 USAspending ingests contract transactions and assistance transactions on a daily basis, which are made available in the authoritative sources that collect and store this information. 
 - Contract transactions come from the _[Federal Procurement Data System Next Generation (FPDS-NG)](https://www.fpds.gov/fpdsng_cms/index.php/en/)_
