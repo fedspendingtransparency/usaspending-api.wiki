@@ -1,6 +1,9 @@
 ## Purpose
 _This page explains how the "submission loader" ingests [DABS](Account-Data) data from [Broker](Broker) on a daily basis._
 
+## Code
+Bulk of the code is in [`usaspending_api.etl.management.commands.load_submission`](https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/etl/management/commands/load_submission.py)
+
 ## Executive Summary
 The submission loader runs nightly, extracting _published_ (used to be "certified") [DABS](Account-Data) from Broker using `SQL` and loading that data into USAspending tables by saving Django ORM objects. 
 
