@@ -17,7 +17,7 @@ Some discrete quarterly deltas from an agency's last submission are calculated d
 | Submission Metadata | `certify_history` | `submission_attributes` |
 | Submission | `submission` | `submission_attributes` |
 | File A | `certified_appropriation` | `appropriation_account_balances` (FYTD TAS balances for budget/obligations/outlays), `appropriation_account_balances_quarterly` (discrete TAS balances for budget/obligations/outlays for quarter = difference between last quarter and this in same FY)| 
-| File B | `certified_object_class_program_activity` | `financial_accounts_by_program_activity_object_class` (FYTD TAS+OC+PA balances for obligations/outlays), `tas_program_activity_object_class_quarterly` (discrete TAS+PA+OC balances for quarter = difference between last quarter and this in same FY) |
+| [File B](File-B) | `certified_object_class_program_activity` | `financial_accounts_by_program_activity_object_class` (FYTD TAS+OC+PA balances for obligations/outlays), `tas_program_activity_object_class_quarterly` (discrete TAS+PA+OC balances for quarter = difference between last quarter and this in same FY) |
 | File C | `certified_award_financial` | `financial_accounts_by_awards` (TAS+PA+OC+Award obligations/outlays) |
 
 ## Execution Model
