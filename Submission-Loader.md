@@ -33,20 +33,20 @@ The major step to load the data from Broker to USAspending is run under a `@tran
 File A, [File B](File-B), and File C make reference to reference data which should exist, and in some cases _must_ exist (for DB foreign keys), in USAspending before their records can be saved. This helps in referential integrity and data consistency across Broker and USAspending.
 
 1. [Award data](Award-Data): 
-  - Referenced By: File C
-  - During the nightly pipeline execution, before submissions are loaded, transactions are loaded from Broker's `detached_award_procurement` table and `published_award_financial_assistance` table. From them a unique award identifier is derived and then an award is created if one does not yet exist for this key. Creation of the `award` record allows for establishing a linkage of File C data to an `award` record. 
+    - Referenced By: File C
+    - During the nightly pipeline execution, before submissions are loaded, transactions are loaded from Broker's `detached_award_procurement` table and `published_award_financial_assistance` table. From them a unique award identifier is derived and then an award is created if one does not yet exist for this key. Creation of the `award` record allows for establishing a linkage of File C data to an `award` record. 
 1. [TAS](TAS) 
-  - Referenced By: File A, File B, File C
-  - records should be loaded into USAspending to allow FK linkages from File A, File B, and File C records. At this moment those records are skipped if such a linkage cannot be made. These are refreshed using [`load_tas`](load-tas) from Broker in a nightly pipeline step that runs before the submission loader. 
+    - Referenced By: File A, File B, File C
+    - records should be loaded into USAspending to allow FK linkages from File A, File B, and File C records. At this moment those records are skipped if such a linkage cannot be made. These are refreshed using [`load_tas`](load-tas) from Broker in a nightly pipeline step that runs before the submission loader. 
 1. [Object Class](Object-Class) 
-  - Referenced By: File B, File C
-  - records must be loaded into USAspending so FK linkages from File B and File C records to them can be made. There are only 100-200 of them and change rarely. See [Data Exchanges](https://github.com/fedspendingtransparency/data-act-documentation/blob/master/data/data_exchanges.md#object-class) docs for more detail on how they're loaded.
+    - Referenced By: File B, File C
+    - records must be loaded into USAspending so FK linkages from File B and File C records to them can be made. There are only 100-200 of them and change rarely. See [Data Exchanges](https://github.com/fedspendingtransparency/data-act-documentation/blob/master/data/data_exchanges.md#object-class) docs for more detail on how they're loaded.
 1. [Program Activity](Program-Activity) 
-  - Referenced By: File B, File C
-  - records are loaded into USAspending on-the-fly as they are seen in File B or File C. 
+    - Referenced By: File B, File C
+    - records are loaded into USAspending on-the-fly as they are seen in File B or File C. 
 1. _[DEF Codes](Disaster-and-Emergency-Fund-Code)_
-  - Referenced By: File B, File C
-  - _records are new, and their load is TBD._
+    - Referenced By: File B, File C
+    - _records are new, and their load is TBD._
 
 ## Derived or Summarized Data
 _This section covers any data in USAspending that is (re)calculated from the raw Broker data loaded, or otherwise summarized (rolled-up sum, average, etc.)._
