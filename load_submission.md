@@ -22,17 +22,21 @@ _Provide a walkthrough of the `load_submission` [management command](Management-
         1. If the referred to TAS did not exist, save it in a `skipped_tas` dictionary for logging later, and **SKIP THIS `File A` RECORD**
     1. Save File A record in USAspending's `appropriation_account_balances` table, reversing the sign of the `gross_outlay_amount_by_tas_cpe` column.
     1. Calculate [`final_of_fy`](Submission-Loader#final_of_fy) for `appropriation_account_balances`.
+    1. Log count of File C rows skipped due to missing TAS 
 1. Retrieve File B data from Broker's `certified_object_class_program_activity` table.
     1. Fetch the referred to TAS from the DB and save in an in-memory dict to prevent further fetching of this oft-referenced (by File A, File B, and File C records) data.
         1. If the referred to TAS did not exist, save it in a `skipped_tas` dictionary for logging later, and **SKIP THIS `File B` RECORD**
     1. Save File B record in USAspending's `financial_accounts_by_program_activity_object_class` table, reversing the sign of the `transaction_obligated_amount` column or any columns that end in `_cpe` or `fyb`.
     1. Calculate [`final_of_fy`](Submission-Loader#final_of_fy) for `financial_accounts_by_program_activity_object_class`.
+    1. Log count of File B rows skipped due to missing TAS 
 1. Retrieve File C data from Broker's `certified_award_financial` table where rows have a non-zero, non-null `transaction_obligated_amou` amount.
     1. Uppercase all text fields in the `certified_award_financial` record.
     1. Fetch the referred to TAS from the DB and save in an in-memory dict to prevent further fetching of this oft-referenced (by File A, File B, and File C records) data.
         1. If the referred to TAS did not exist, save it in a `skipped_tas` dictionary for logging later, and **SKIP THIS `File C` RECORD**
     1. Look up an [`award`](Award) record from previously loaded [award data](Award-Data) using `piid`, `fain`, or `uri`, by way of the _[C-to-D linkage](Submission-Loader#c-to-d-linkage)_ process, and link this File C record to it if **1** is found, otherwise leave `NULL`.
     1. Save File C record in USAspending's `financial_accounts_by_awards` table, reversing the sign of the `transaction_obligated_amount` column or any columns that end in `_cpe` or `fyb`.
+    1. Log count of File C rows skipped due to missing TAS 
+    1. Return an array of award IDs that were linked to File C records (which appear to have nothing done with them)
 
 ## DEPRECATED
 
