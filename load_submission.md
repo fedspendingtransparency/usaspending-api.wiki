@@ -34,6 +34,3 @@ Basic `load_submission` processing:
     2. Generate any new TAS records if we found any in File C that do not exist in USAspending's `treasury_appropriation_account` table.
     3. Look up File D award using `piid`, `fain`, or `uri`.
     4. Save File C record in USAspending's `financial_accounts_by_awards` table, reversing the sign of the `transaction_obligated_amount` column or any columns that end in `_cpe` or `fyb`.
-
-
-*IN PROGRESS*
