@@ -5,7 +5,7 @@
 * `--test` is an optional switch that causes the loader to utilize a "phony cursor" that reads data from `usaspending_api/etl/tests/etl_test_data.json`
   rather than attempting to pull data from Broker.  As the name implies, this is strictly for testing.
 
-A quick word about <a name="submission-chaining">*submission chaining*</a>.  This is a concept that exists in USAspending that is not found in Broker.  Many numeric values in submissions are reported as CPE (Current Period End) which means they are cumulative for the fiscal year right up until the end of the period they represent.  In order to calculate periodic net values, we link submissions to their previous submission in the fiscal year which allows us to quickly calculate a period's net values by subtracting period N-1's CPE values from period N's.  This will be important in a minute.
+A quick word about <a name="submission-chaining">**submission chaining**</a>.  This is a concept that exists in USAspending that is not found in Broker.  Many numeric values in submissions are reported as CPE (Current Period End) which means they are cumulative for the fiscal year right up until the end of the period they represent.  In order to calculate periodic net values, we link submissions to their previous submission in the fiscal year which allows us to quickly calculate a period's net values by subtracting period N-1's CPE values from period N's.  This will be important in a minute.
 
 Basic `load_submission` processing:
 1. Attempt to find USAspending submission using `broker_submission_id`.
@@ -15,7 +15,10 @@ Basic `load_submission` processing:
     1. Drop and recalculate `tas_program_activity_object_class_quarterly` values for the submission in question and all of its downstream [chained submissions](#submission-chaining).  (See!  I told you chaining would be important!)
     2. Delete the existing submission using [rm_submission](rm_submission).
 4. Find the agency to which this submission belongs.
-5. Find the previous submission for [submission chaining](submission-chaining).
-
+5. Find the previous submission for [submission chaining](#submission-chaining).
+    - There is a little bit of confusing logic here for handling edge cases where there are chaining collisions.  This would be a good place for a little cleanup.  I would rather see us just always renumber all of the submissions for an agency for the entire fiscal year than attempt to track which need to be fixed.  At most, there should only be 12, so it should be a relatively cheap operation.
+6. Fill in the stub or recreate the submission record if it was deleted.
+7. Fix [submission chaining](#submission-chaining) collsions.
+8. Retrieve File A data from Broker's `certified_appropriation` table.
 
 *IN PROGRESS*
