@@ -1,1 +1,1 @@
-A Broker-generated submission file. Also known as "Contract" or "Procurement". Covers [FPDS](FPDS) data.
+A Broker-generated submission file, one of the [two D files](File-D-Data). Also known as "Contract" or "Procurement". Covers [FPDS](FPDS) data. USAspending never touches this file directly.
