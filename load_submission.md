@@ -12,10 +12,10 @@ Basic `load_submission` processing:
 2. If it does not exist:
     1. Create a stub.
 3. If it does exist:
-    1. Drop and recalculate `tas_program_activity_object_class_quarterly` values for the submission in question and all of its downstream (chained submissions)[#submission-chaining].  (See!  I told you chaining would be important!)
-    2. Delete the existing submission using (rm_submission)[rm_submission].
+    1. Drop and recalculate `tas_program_activity_object_class_quarterly` values for the submission in question and all of its downstream [chained submissions](#submission-chaining).  (See!  I told you chaining would be important!)
+    2. Delete the existing submission using [rm_submission](rm_submission).
 4. Find the agency to which this submission belongs.
-5. Find the previous submission for (submission chaining)[submission-chaining].
+5. Find the previous submission for [submission chaining](submission-chaining).
 
 
 *IN PROGRESS*
