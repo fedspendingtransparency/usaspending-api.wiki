@@ -5,9 +5,10 @@
 * `--test` is an optional switch that causes the loader to utilize a "phony cursor" that reads data from `usaspending_api/etl/tests/etl_test_data.json`
   rather than attempting to pull data from Broker.  As the name implies, this is strictly for testing.
 
+### Submission Chaining
 A quick word about <a name="submission-chaining">**submission chaining**</a>.  This is a concept that exists in USAspending that is not found in Broker.  Many numeric values in submissions are reported as CPE (Current Period End) which means they are cumulative for the fiscal year right up until the end of the period they represent.  In order to calculate periodic net values, we link submissions to their previous submission in the fiscal year which allows us to quickly calculate a period's net values by subtracting period N-1's CPE values from period N's.  This will be important in a minute.
 
-Basic `load_submission` processing:
+### Basic `load_submission` processing
 1. Attempt to find USAspending submission using `broker_submission_id`.
 2. If it does not exist:
     1. Create a stub.
