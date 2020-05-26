@@ -1,1 +1,1 @@
-Also known as "Contract" or "Procurement". Covers [FPDS](FPDS) data.
+A Broker-generated submission file. Also known as "Contract" or "Procurement". Covers [FPDS](FPDS) data.
