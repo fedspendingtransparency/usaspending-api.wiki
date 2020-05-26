@@ -3,9 +3,13 @@ It is possible to use transactions to create the award object by adhereing to nu
 
 [Glossary Definition](https://www.usaspending.gov/#/?glossary=award)
 
-## Technical Definition
+## Types of Awards
+USAspending identifies two broad categories of awards:
+*  Contracts (aka Procurement), which come from [FPDS](FPDS) 
+*  Assistance, which comes from [FABS](FABS)
 
-There are specific transaction fields used to determine award uniqueness and they are different between [FPDS](FPDS) (aka procurement) and [FABS](FABS) (aka assistance). It was decided to combine the fields into a string which can be used as a deterministic unique field.
+## Award Identifiers
+There are specific transaction fields used to determine award uniqueness and they are different between FPDS and FABS. It was decided to combine the fields into a string which can be used as a deterministic unique field.
 The field is called `unique_award_key` in Broker and `generated_unique_award_id` is USAspending. A future technical improvement will have USAspending rename the field to match Broker.
 
 When combining the fields, order is very important. To ensure that no collisions occur between awards from different systems, a prefix was included. The prefixes are partially used to help differentiate the different award types within procurement and assistance types.
@@ -49,7 +53,7 @@ Examples:
 * `ASST_NON_1805CA5MAP_7530`
 
 
-# Award Fields in USAspending
+## Award Fields in USAspending
 USAspending persists and updates award records as transactions enter the system. Many of the data associated with an award are simply pulled from the latest transaction under the award. This is true for both procurement and assistance.
 A number of fields are derived. Below is a table describing the values stored in `awards` which makeup the derived fields stored. For completeness all table rows are included below even if there is no domain importance and fields which have no known purpose.
 
