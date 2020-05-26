@@ -1,4 +1,4 @@
-`load_multiple_submissions` is responsible for identifying submissions to be loaded and instantiating said loads by executing a [load_submission](load_submission) per new/updated submission.  It is executed from the command line via `./manage.py load_multiple_submissions fy quarter` and is an integral part of the nightly USAspending pipeline where its execution is initiated directly via the pipeline process.
+`load_multiple_submissions` is responsible for identifying submissions to be loaded and instantiating said loads by executing a [`load_submission`](load_submission) per new/updated submission.  It is executed from the command line via `./manage.py load_multiple_submissions fy quarter` and is an integral part of the nightly USAspending pipeline where its execution is initiated directly via the pipeline process.
 
 `load_multiple_submissions` accepts three command line arguments:
 * `fy` is a required positional argument that restricts the search for new/updated submissions to a single fiscal year.
