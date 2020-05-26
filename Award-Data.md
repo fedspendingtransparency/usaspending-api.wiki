@@ -1,3 +1,5 @@
+Award Data is the "promise to pay". It is the part of government spending where agreements are made, as either a contract procurement or assistance (grant/loan/insurance). This promise or agreement cannot be made unless an Agency can guarantee they have the funding ("Budget Authority") to do so.
+
 # Awards
 An "award" is not a distinct data entity coming from any authoritative system that the DATA Act integrates with. Rather it is a construct created by and persisted in the USAspending application data store. 
 
