@@ -1,1 +1,1 @@
-A transaction is when an amount of money is obligated or deobligated.
+A transaction is when an amount of money is obligated or deobligated from an [award](Award).
