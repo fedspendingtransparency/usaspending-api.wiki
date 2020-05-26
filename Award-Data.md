@@ -1,9 +1,9 @@
 Award Data is the "promise to pay". It is the part of government spending where agreements are made, as either a contract procurement or assistance (grant/loan/insurance). This promise or agreement cannot be made unless an Agency can guarantee they have the funding ("Budget Authority") to do so.
 
 # Awards
-An "award" is not a distinct data entity coming from any authoritative system that the DATA Act integrates with. Rather it is a construct created by and persisted in the USAspending application data store. 
+An "award" is not a distinct data entity coming from any authoritative system that the DATA Act integrates with. Rather, an **[`award`](Award)** in USAspending is a construct created by and persisted in the USAspending application data store. 
 
-The concept of an [Award](Award) exists in Government accounting, and its constituent elements are present in [DABS](Account-Data) `File C`. USAspending identifies two broad categories of awards: (1) contracts, and (2) assistance. Official Government systems track the activity under an "award" as [transactions](https://www.usaspending.gov/#/?glossary=transaction), and USAspending groups together like-transactions into a single `Award`. USAspending maintains a `many-to-one` relationship of `transaction`-to-`award`.
+The concept of an "award" exists in Government accounting, and its constituent elements are present in [DABS](Account-Data) `File C`. USAspending identifies two broad categories of awards: (1) contracts, and (2) assistance. Official Government systems track the activity under an "award" as [transactions](https://www.usaspending.gov/#/?glossary=transaction), and USAspending groups together like-transactions into a single `Award`. USAspending maintains a `many-to-one` relationship of `transaction`-to-`award`.
 
 # Award Data Sources
 USAspending ingests contract transactions and assistance transactions on a daily basis, which are made available in the authoritative sources that collect and store this information. 
