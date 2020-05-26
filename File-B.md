@@ -1,1 +1,1 @@
-Provided by the `certified_object_class_program_activit` table in broker, File B covers Program Activity and Object Class.
+Provided by the `certified_object_class_program_activity` table in broker, File B covers Program Activity and Object Class.
