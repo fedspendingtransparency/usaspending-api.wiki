@@ -21,10 +21,13 @@ Basic `load_submission` processing:
 7. Fix [submission chaining](#submission-chaining) collsions.
 8. Retrieve File A data from Broker's `certified_appropriation` table.
     1. Generate any new TAS records if we found any in File A that do not exist in USAspending's `treasury_appropriation_account` table.
-    2. Save File A record in USAspending `appropriation_account_balances`, reversing the sign of `gross_outlay_amount_by_tas_cpe`.
+    2. Save File A record in USAspending `appropriation_account_balances`, reversing the sign of the `gross_outlay_amount_by_tas_cpe` column.
     3. Calculate `final_of_fy` for `appropriation_account_balances`.
-    4. Calculate quarterly balances for `appropriation_account_balances_quarterly`.
+    4. Calculate quarterly balances for the `appropriation_account_balances_quarterly` table.
 9. Retrieve File B data from Broker's `certified_object_class_program_activity` table.
-    1.
+    1. Generate any new TAS records if we found any in File B that do not exist in USAspending's `treasury_appropriation_account` table.
+    2. Save File B record in USAspending `financial_accounts_by_program_activity_object_class`, reversing the sign of the `transaction_obligated_amount` column or any columns that end in `_cpe` or `fyb`.
+    3. Calculate `final_of_fy` for `financial_accounts_by_program_activity_object_class`.
+    4. Calculate quarterly balances for the `tas_program_activity_object_class_quarterly` table.
 
 *IN PROGRESS*
