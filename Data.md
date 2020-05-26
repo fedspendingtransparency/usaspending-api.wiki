@@ -3,7 +3,7 @@ Introduce some of the domain, and specific data elements stored in USAspending a
 
 # Award Data and Account Data
 Largely, data in USAspending can be bucketed as
-1. **"Award Data"**: activity around awarding of funds by the government, as either contract procurement or federal assistance. Tracked as transactions for the initial award or any modifications of that award.  
+1. **"Award Data"**: activity around awarding of funds by the government, as either contract procurement or federal assistance. Tracked as [transactions](Transaction) for the initial award or any modifications of that award.  
 1. **"Account Data"**: a comprehensive look at account balances for Federal Accounts funding that an Agency has at their disposal, and the promises-to-pay or actual payouts from those accounts.
 1. **"Reference Data"**: a variety of slowly-change data from various authoritative sources that give some dimensionality to the above data sources (e.g. "program activities", "account name/ID", "zip code", etc.)
 
