@@ -29,7 +29,7 @@ Basic `load_submission` processing:
     2. Save File B record in USAspending's `financial_accounts_by_program_activity_object_class` table, reversing the sign of the `transaction_obligated_amount` column or any columns that end in `_cpe` or `fyb`.
     3. Calculate `final_of_fy` for `financial_accounts_by_program_activity_object_class`.
     4. Calculate quarterly balances for the `tas_program_activity_object_class_quarterly` table.
-10. Retrieve File C data from Broker's `certified_award_financial` table where rows have a non-zero `transaction_obligated_amou` amount.
+10. Retrieve File C data from Broker's `certified_award_financial` table where rows have a non-zero, non-null `transaction_obligated_amou` amount.
     1. Uppercase all text fields in the `certified_award_financial` record.
     2. Generate any new TAS records if we found any in File C that do not exist in USAspending's `treasury_appropriation_account` table.
     3. Look up File D award using `piid`, `fain`, or `uri`.
