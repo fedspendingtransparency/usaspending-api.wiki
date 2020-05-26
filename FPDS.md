@@ -1,0 +1,1 @@
+[Federal Procurement Data System Next Generation (FPDS-NG)](https://www.fpds.gov/fpdsng_cms/index.php/en/) Is the source of USAspending's Contract/Procurement data.
