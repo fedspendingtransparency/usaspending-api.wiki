@@ -1,3 +1,5 @@
+Account Data tracks the "payout" to recipients. This is where money leaves the Federal Account and changes hands. It is an accounting of the balances of accounts that fund contracts/assistance, and to which awards/programs/"things" that money was disbursed.
+
 # DABS Data
 [The DATA Act Broker](Broker) is a private system Government agencies use to report agency spending in accordance with [the DATA Act](The-DATA-Act). The DATA Act Broker ingests agency flat files in CSV format and validates them against the [DAIMS data standards](The-DATA-Act#daims). Collectively, the reporting of these files are known as a _**DATA Act Broker Submission (DABS)**_, which is required to be published regularly by agencies according to the law, and subsequent guidance of DAIMS.
 
