@@ -14,7 +14,7 @@ _For complete information on DAIMS, see the [official DAIMS page](https://fiscal
 - the current DAIMS version and release notes, and release schedule
 - Agency reporting guidance, including 
     - the Reporting Submission Specification (RSS): specs for agency-submitted File A, File B, and File C
-    - Interface Definition Document (IDD): definitions for generated File D1, File D2, File E, and File F
+    - Interface Definition Document (IDD): definitions for generated [File D1](File-D1), File D2, File E, and File F
     - submission validation rules
     - practices and procedures guidelines for reporting agency spending data
 - sample submission files
