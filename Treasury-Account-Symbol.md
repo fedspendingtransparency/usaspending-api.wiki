@@ -1,5 +1,7 @@
 Treasury Account Symbols (TASs) are used to denote the exact bucket government spending falls under. The term is used somewhat synonymously with "Treasury Account"
 
+[Glossary Definition](https://www.usaspending.gov/#/?glossary=treasury-account-symbol-tas)
+
 ### Components of the Symbol
 The symbol USAspending displays has 5 "parts", although one is optional, and one consists of multiple components. Take this example:
 > 097-011-2018/2018-1082-000
