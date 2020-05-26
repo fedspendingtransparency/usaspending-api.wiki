@@ -1,1 +1,1 @@
-Covers FPDS data, aka Procurement.
+Also known as "Contract" or "Procurement". Covers [FPDS](FPDS) data.
