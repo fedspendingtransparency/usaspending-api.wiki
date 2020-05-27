@@ -1,1 +1,1 @@
-Provided by the `certified_object_class_program_activity` table in broker, File B tracks distribution from [object class](https://www.usaspending.gov/#/?glossary=object-class) and program activity to [awards](Award).
+Provided by the `certified_object_class_program_activity` table in broker, File B tracks distribution from [object class](https://www.usaspending.gov/#/?glossary=object-class) and [program activity](https://www.usaspending.gov/#/?glossary=program-activity) to [awards](Award).
