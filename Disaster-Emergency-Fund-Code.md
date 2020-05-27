@@ -1,0 +1,1 @@
+Q means "not disaster"
