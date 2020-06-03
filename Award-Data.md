@@ -8,7 +8,7 @@ The concept of an "award" exists in Government accounting, and its constituent e
 # Award Data Sources
 USAspending ingests contract transactions and assistance transactions on a daily basis, which are made available in the authoritative sources that collect and store this information. 
 - Contract transactions come from the _[Federal Procurement Data System Next Generation (FPDS-NG)](https://www.fpds.gov/fpdsng_cms/index.php/en/)_
-- Assistance transactions come from the _Federal Assistance Broker Submission system (FABS)_, which is a subsystem of the [DATA Act Broker](Broker) 
+- Assistance transactions come from the _Financial Assistance Broker Submission (FABS)_, which is a subsystem of the [DATA Act Broker](Broker) 
 
 The DATA Act Broker actually requires FPDS data to complete the DABS reporting and validation process. So because Broker holds consistent and up-to-date transactions for both contracts and assistance, USAspending loads this data from Broker on a daily basis.
 
