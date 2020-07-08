@@ -1,1 +1,1 @@
-An Agency-User-provided file, file C tracks distribution from [Treasury Account Symbols](Treasury-Account-Symbol) to [awards](Award).
+An Agency-User-provided file, file C tracks distribution from [Treasury Account Symbols](Treasury-Account-Symbol) to [awards](Award). It is backed in USASpending by the financial_accounts_by_awards table.
