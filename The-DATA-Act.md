@@ -19,3 +19,17 @@ _For complete information on DAIMS, see the [official DAIMS page](https://fiscal
     - practices and procedures guidelines for reporting agency spending data
 - sample submission files
 - conceptual diagrams for data models
+
+# DABS (Data Act Broker Submission)
+Agencies report their data complying to the DAIMS through the Broker via [DABS Submissions](). These submissions include the following files:
+* [File A](): Appropriations
+* [File B](): Object Class and Program Activity
+* [File C](): Award Financial
+* [File D1](): Award Contract
+* [File D2](): Award Assistance
+* [File E](): Executive Compensation
+* [File F](): Subaward
+These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database.
+
+# Nightly Pipeline and USASpending.gov
+On a nightly basis, a pipeline runs and transfers any new data processed by the Broker to the [USASpending.gov](https://www.usaspending.gov/) database. After the data is fully processed, it is surfaced onto [USASpending.gov](https://www.usaspending.gov/), fulfilling the requirement of the DATA-Act.
