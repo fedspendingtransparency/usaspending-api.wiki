@@ -23,10 +23,10 @@ _For complete information on DAIMS, see the [official DAIMS page](https://fiscal
 # DABS (Data Act Broker Submission)
 Agencies report their data complying to the DAIMS through the Broker via [DABS Submissions](). These submissions include the following files:
 * [File A](): Appropriations
-* [File B](): Object Class and Program Activity
-* [File C](): Award Financial
-* [File D1](): Award Contract
-* [File D2](): Award Assistance
+* [File B](File-B): Object Class and Program Activity
+* [File C](File-C): Award Financial
+* [File D1](File-D1): Award Contract
+* [File D2](File-D2): Award Assistance
 * [File E](): Executive Compensation
 * [File F](): Subaward
 
