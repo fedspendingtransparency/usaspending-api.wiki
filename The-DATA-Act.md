@@ -33,4 +33,4 @@ Agencies report their data complying to the DAIMS through the Broker via [DABS S
 These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database.
 
 # Nightly Pipeline and USASpending.gov
-On a nightly basis, a pipeline runs and transfers any new data processed by the Broker to the [USASpending.gov](https://www.usaspending.gov/) database. After the data is fully processed, it is surfaced onto [USASpending.gov](https://www.usaspending.gov/), fulfilling the requirement of the DATA-Act.
+On a nightly basis, a pipeline runs and transfers any new data processed by the Broker to the [USASpending.gov](https://www.usaspending.gov/) database. After the data is fully processed, it is surfaced onto [USASpending.gov](https://www.usaspending.gov/), fulfilling the requirement of the DATA Act.
