@@ -13,7 +13,7 @@ DAIMS standardizes data elements to link multiple domains across the federal ent
 _For complete information on DAIMS, see the [official DAIMS page](https://fiscal.treasury.gov/data-transparency/DAIMS-current.html). It includes:_
 - the current DAIMS version and release notes, and release schedule
 - Agency reporting guidance, including 
-    - the Reporting Submission Specification (RSS): specs for agency-submitted [File A](Appropriations-(File-A)), [File B](Object-Class,-Program-Activity-(File-B)), and [File C](File-C)
+    - the Reporting Submission Specification (RSS): specs for agency-submitted [File A](Appropriations-(File-A)), [File B](Object-Class,-Program-Activity-(File-B)), and [File C](Award-Financial-(File-C))
     - Interface Definition Document (IDD): definitions for generated [File D1](File-D1), [File D2](File-D2), File E, and File F
     - submission validation rules
     - practices and procedures guidelines for reporting agency spending data
@@ -24,7 +24,7 @@ _For complete information on DAIMS, see the [official DAIMS page](https://fiscal
 Agencies report their data complying to the DAIMS through the Broker via [DABS Submissions](). These submissions include the following files:
 * [File A](Appropriations-(File-A)): Appropriations
 * [File B](Object-Class,-Program-Activity-(File-B)): Object Class and Program Activity
-* [File C](File-C): Award Financial
+* [File C](Award-Financial-(File-C)): Award Financial
 * [File D1](File-D1): Award Contract
 * [File D2](File-D2): Award Assistance
 * [File E](): Executive Compensation
