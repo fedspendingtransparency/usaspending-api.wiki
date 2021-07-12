@@ -29,6 +29,8 @@ Agencies report their data complying to the DAIMS through the Broker via [DABS S
 * [File D2](Assistance-(FABS)-(D2)): Award Assistance
 * [File E](Executive-Compensation): Executive Compensation
 * [File F](Subawards): Subawards
+* Error/warning Reports
+* Comment Files
 
 These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database.
 
