@@ -1,0 +1,1 @@
+Provided by the `certified_appropriations` table in broker, File B tracks distribution from [appropriations](https://www.usaspending.gov/#/?glossary=appropriations) to [awards](Award). It is supported by the `financial_accounts_by_appropriation` table in USAspending.
