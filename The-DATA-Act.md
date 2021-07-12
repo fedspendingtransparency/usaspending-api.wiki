@@ -14,7 +14,7 @@ _For complete information on DAIMS, see the [official DAIMS page](https://fiscal
 - the current DAIMS version and release notes, and release schedule
 - Agency reporting guidance, including 
     - the Reporting Submission Specification (RSS): specs for agency-submitted [File A](Appropriations-(File-A)), [File B](Object-Class,-Program-Activity-(File-B)), and [File C](Award-Financial-(File-C))
-    - Interface Definition Document (IDD): definitions for generated [File D1](File-D1), [File D2](File-D2), File E, and File F
+    - Interface Definition Document (IDD): definitions for generated [File D1](Contracts-(FPDS)-(D1)), [File D2](Assistance-(FABS)-(D2)), [File E](Executive-Compensation), and [File F](Subawards)
     - submission validation rules
     - practices and procedures guidelines for reporting agency spending data
 - sample submission files
@@ -25,10 +25,10 @@ Agencies report their data complying to the DAIMS through the Broker via [DABS S
 * [File A](Appropriations-(File-A)): Appropriations
 * [File B](Object-Class,-Program-Activity-(File-B)): Object Class and Program Activity
 * [File C](Award-Financial-(File-C)): Award Financial
-* [File D1](File-D1): Award Contract
-* [File D2](File-D2): Award Assistance
-* [File E](): Executive Compensation
-* [File F](): Subaward
+* [File D1](Contracts-(FPDS)-(D1)): Award Contracts
+* [File D2](Assistance-(FABS)-(D2)): Award Assistance
+* [File E](Executive-Compensation): Executive Compensation
+* [File F](Subawards): Subawards
 
 These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database.
 
