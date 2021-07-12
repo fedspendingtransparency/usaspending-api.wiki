@@ -4,8 +4,8 @@
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data) (A/B/C)
     - [Appropriations](Appropriations-(File-A)) (A)
     - [Object Class, Program Activity](Object-Class,-Program-Activity-(File-B)) (B)
-    - [Award Financial](https://github.com/fedspendingtransparency/usaspending-api/wiki/File-C) (C)
-    - [Submission Loader](/fedspendingtransparency/usaspending-api/wiki/Submission-Loader)
+    - [Award Financial](Award-Financial-(File-C)) (C)
+    - [Submission Loader](Submission-Loader)
     - GTAS/TAS
   - [Award Data](/fedspendingtransparency/usaspending-api/wiki/Award-Data) (D1/D2)
     - Contracts (FPDS) (D1)
@@ -17,7 +17,7 @@
   - Subaward Data (FSRS) (F)
   - Agency Data (Federal Hierarchy)
   - Location Data
-- [Project Structure](/fedspendingtransparency/usaspending-api/wiki/Project-Structure)
-- [Management Commands](/fedspendingtransparency/usaspending-api/wiki/Management-Commands)
+- [Project Structure](Project-Structure)
+- [Management Commands](Management-Commands)
 - [Release Notes](/fedspendingtransparency/usaspending-website/wiki)
 - [Resources](Resources)
