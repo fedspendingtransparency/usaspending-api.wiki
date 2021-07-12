@@ -14,7 +14,7 @@ _For complete information on DAIMS, see the [official DAIMS page](https://fiscal
 - the current DAIMS version and release notes, and release schedule
 - Agency reporting guidance, including 
     - the Reporting Submission Specification (RSS): specs for agency-submitted [File A](Appropriations-(File-A)), [File B](Object-Class,-Program-Activity-(File-B)), and [File C](Award-Financial-(File-C))
-    - Interface Definition Document (IDD): definitions for generated [File D1](Contracts-(FPDS)-(D1)), [File D2](Assistance-(FABS)-(D2)), [File E](Executive-Compensation-(File E)), and [File F](Subawards-(File-F))
+    - Interface Definition Document (IDD): definitions for generated [File D1](Contracts-(FPDS)-(D1)), [File D2](Assistance-(FABS)-(D2)), [File E](Executive-Compensation-(File-E)), and [File F](Subawards-(File-F))
     - submission validation rules
     - practices and procedures guidelines for reporting agency spending data
 - sample submission files
