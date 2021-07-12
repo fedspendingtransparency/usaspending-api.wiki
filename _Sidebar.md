@@ -2,11 +2,11 @@
 - [The DATA Act](/fedspendingtransparency/usaspending-api/wiki/The-DATA-Act)
 - [Data](/fedspendingtransparency/usaspending-api/wiki/Data)
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data) (A/B/C)
+    - GTAS/TAS
     - [Appropriations](Appropriations-(File-A)) (A)
     - [Object Class, Program Activity](Object-Class,-Program-Activity-(File-B)) (B)
     - [Award Financial](Award-Financial-(File-C)) (C)
     - [Submission Loader](Submission-Loader)
-    - GTAS/TAS
   - [Award Data](/fedspendingtransparency/usaspending-api/wiki/Award-Data) (D1/D2)
     - [Contracts](Contracts-(FPDS)-(D1)) (FPDS) (D1)
         - IDV
