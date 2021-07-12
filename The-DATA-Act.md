@@ -20,8 +20,8 @@ _For complete information on DAIMS, see the [official DAIMS page](https://fiscal
 - sample submission files
 - conceptual diagrams for data models
 
-# DABS (Data Act Broker Submission)
-Agencies report their data complying to the DAIMS through the Broker via [DABS Submissions](). These submissions include the following files:
+# DABS
+Agencies report their data complying to the DAIMS through the Broker via **Data Act Broker Submissions (DABS)**. These submissions include the following files:
 * [File A](Appropriations-(File-A)): Appropriations
 * [File B](Object-Class,-Program-Activity-(File-B)): Object Class and Program Activity
 * [File C](Award-Financial-(File-C)): Award Financial
