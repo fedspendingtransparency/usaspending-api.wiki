@@ -3,7 +3,7 @@
 - [Data](/fedspendingtransparency/usaspending-api/wiki/Data)
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data) (A/B/C)
     - [Appropriations](Appropriations-(File-A)) (A)
-    - [Object Class, Program Activity](https://github.com/fedspendingtransparency/usaspending-api/wiki/File-B) (B)
+    - [Object Class, Program Activity](Object-Class,-Program-Activity-(File-B)) (B)
     - [Award Financial](https://github.com/fedspendingtransparency/usaspending-api/wiki/File-C) (C)
     - [Submission Loader](/fedspendingtransparency/usaspending-api/wiki/Submission-Loader)
     - GTAS/TAS
