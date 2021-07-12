@@ -1,0 +1,1 @@
+A Broker-generated submission file, one of the [two D files](File-D-Data). Also known as "Assistance". Covers [FABS](FABS) data. USAspending never touches this file directly.
