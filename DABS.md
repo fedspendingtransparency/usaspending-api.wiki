@@ -1,4 +1,3 @@
-# DABS
 Agencies report their data complying to the DAIMS through the Broker via **Data Act Broker Submissions (DABS)**. These submissions include the following files:
 * [File A](Appropriations-(File-A)): Appropriations
 * [File B](Object-Class,-Program-Activity-(File-B)): Object Class and Program Activity
