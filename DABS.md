@@ -1,4 +1,4 @@
-**Data Act Broker Submissions (DABS)** are packages of files that represent agency spending data for a period of time in the [Broker](Broker) application in compliance with [The Data Act](The-Data-Act). These submissions include the following files:
+**Data Act Broker Submissions (DABS)** are packages of files that represent the entirety of agency spending data for a period of time in the [Broker](Broker) application in compliance with [The Data Act](The-Data-Act). These submissions include the following files:
 * [File A](Appropriations-(File-A)): Appropriations
 * [File B](Object-Class,-Program-Activity-(File-B)): Object Class and Program Activity
 * [File C](Award-Financial-(File-C)): Award Financial
