@@ -19,9 +19,11 @@
     - [Award Financial](Award-Financial-(File-C)) (C)
     - [Submission Loader](Submission-Loader)
   - [Award Data](/fedspendingtransparency/usaspending-api/wiki/Award-Data) (D1/D2)
-    - [Contracts](Contracts-(FPDS)-(D1)) (FPDS) (D1)
-        - IDV
-        - NAICS, PSC
+    - [Contract Data](Contract-Data) (D1)
+        - [FPDS](FPDS)
+        - [IDV](IDV)
+        - [NAICS](NAICS)
+        - [PSC](PSC)
     - [Assistance Data](Assistance-Data) (D2)
         - [FABS](FABS)
         - CFDA
