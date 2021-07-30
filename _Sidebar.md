@@ -5,7 +5,7 @@
         - [DABS](DABS)
         - [Nightly Pipeline](Nightly-Pipeline)
         - [USASpending](USASpending)
-    - [Data Act Applications](Data-Act-Applications)
+    - Data Act Applications
         - [Broker](Broker)
             - [DABS](DABS)
             - [FABS](FABS)
