@@ -9,7 +9,7 @@
 * Error/warning Reports
 * Comment Files
 
-These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database and eventually surfaced on [USASpending](USASpending) via the [nightly pipeline](nightly pipeline).
+These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database and eventually surfaced on [USASpending](USASpending) via the [nightly pipeline](nightly-pipeline).
 
 For some examples, all published submissions are available on [USASpending.gov's Agency Submission Files Page](https://files.usaspending.gov/agency_submissions/Raw%20DATA%20Act%20Files/index.html)
 
