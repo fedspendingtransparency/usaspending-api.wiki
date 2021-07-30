@@ -1,12 +1,12 @@
 - [Home](/fedspendingtransparency/usaspending-api/wiki)
 - [The DATA Act](The-DATA-Act)
-    - [Data Act Workflow](Data-Act-Workflow)
+    - [Workflow](Data-Act-Workflow)
         - [DAIMS](DAIMS)
         - [DABS](DABS)
         - [Nightly Pipeline](Nightly-Pipeline)
             - [Submission Loader](Submission-Loader)
         - [USASpending](USASpending)
-    - Data Act Applications
+    - Applications
         - [Broker](Broker)
             - [DABS](DABS)
             - [FABS](FABS)
