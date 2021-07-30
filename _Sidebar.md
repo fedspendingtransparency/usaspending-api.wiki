@@ -15,7 +15,7 @@
 - [Data](Data)
   - [Account Data](Account-Data) (A/B/C)
     - GTAS/TAS
-    - [Appropriations Data](Appropriations-Data) (A)
+    - [Appropriation Data](Appropriation-Data) (A)
     - [Object Class, Program Activity Data](Object-Class,-Program-Activity-Data) (B)
     - [Award Financial Data](Award-Financial-Data) (C)
   - [Award Data](Award-Data) (D1/D2)
