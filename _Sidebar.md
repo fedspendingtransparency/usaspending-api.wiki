@@ -1,6 +1,6 @@
 - [Home](/fedspendingtransparency/usaspending-api/wiki)
 - [The DATA Act](/fedspendingtransparency/usaspending-api/wiki/The-DATA-Act)
-    - [Project Workflow](Project-Workflow)
+    - [Data Act Workflow](Data-Act-Workflow)
 - [Data](/fedspendingtransparency/usaspending-api/wiki/Data)
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data) (A/B/C)
     - GTAS/TAS
