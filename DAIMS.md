@@ -1,6 +1,4 @@
-A core requirement of the DATA Act is the development of government-wide data standards to ensure the reporting of reliable, consistent federal spending data for public use.
-
-The **DATA Act Information Model Schema (DAIMS)** gives an overall view of the hundreds of distinct data elements used to tell the story of how federal dollars are spent.
+The **DATA Act Information Model Schema (DAIMS)** is the protocol agencies have to use to publish their data onto [USASpending](USASpending) via [Broker](Broker) submissions to ensure the data is accurate as possible. It acts as both a concise way of representing agency data through submissions while being also a highly enforced checklist of rules the data must follow in order to be accurate. 
 
 DAIMS standardizes data elements to link multiple domains across the federal enterprise so the data can be used to support better decision-making. It includes artifacts that provide technical guidance for federal agencies about what data to report to Treasury, including the authoritative sources of the data elements and the submission format.
 
