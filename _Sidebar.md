@@ -1,5 +1,6 @@
 - [Home](/fedspendingtransparency/usaspending-api/wiki)
 - [The DATA Act](/fedspendingtransparency/usaspending-api/wiki/The-DATA-Act)
+    - [Project Workflow](Project-Workflow)
 - [Data](/fedspendingtransparency/usaspending-api/wiki/Data)
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data) (A/B/C)
     - GTAS/TAS
@@ -17,7 +18,6 @@
   - [Subaward Data](Subawards-(File-F)) (FSRS) (F)
   - Agency Data (Federal Hierarchy)
   - Location Data
-- [Project Workflow](Project-Workflow)
 - [Management Commands](Management-Commands)
 - [Release Notes](/fedspendingtransparency/usaspending-website/wiki)
 - [Resources](Resources)
