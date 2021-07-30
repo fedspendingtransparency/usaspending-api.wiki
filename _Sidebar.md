@@ -9,7 +9,7 @@
         - [Broker](Broker)
             - [DABS](DABS)
             - [FABS](FABS)
-        - [USASpending.gov](USASpending)
+        - [USASpending](USASpending)
         - [Datalab](Datalab)
 - [Data](/fedspendingtransparency/usaspending-api/wiki/Data)
   - [Account Data](/fedspendingtransparency/usaspending-api/wiki/Account-Data) (A/B/C)
