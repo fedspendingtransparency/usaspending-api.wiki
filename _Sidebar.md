@@ -2,7 +2,7 @@
 - [The DATA Act](/fedspendingtransparency/usaspending-api/wiki/The-DATA-Act)
     - [Data Act Workflow](Data-Act-Workflow)
         - [DAIMS](DAIMS)
-        - [DABS](DABS)
+        - [Broker: DABS](DABS)
         - [Nightly Pipeline](Nightly-Pipeline)
         - [USASpending.gov](USASpending)
 - [Data](/fedspendingtransparency/usaspending-api/wiki/Data)
