@@ -1,4 +1,4 @@
-TDB Details on the Project Workflow
+TDB Details on the Data Act Workflow
 
 # DAIMS
 A core requirement of the DATA Act is the development of government-wide data standards to ensure the reporting of reliable, consistent federal spending data for public use.
