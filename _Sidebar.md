@@ -17,7 +17,7 @@
   - [Subaward Data](Subawards-(File-F)) (FSRS) (F)
   - Agency Data (Federal Hierarchy)
   - Location Data
-- [Project Structure](Project-Structure)
+- [Project Workflow](Project-Workflow)
 - [Management Commands](Management-Commands)
 - [Release Notes](/fedspendingtransparency/usaspending-website/wiki)
 - [Resources](Resources)
