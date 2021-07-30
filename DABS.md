@@ -9,7 +9,7 @@ Agencies report their data complying to the DAIMS through the [Broker](Broker) v
 * Error/warning Reports
 * Comment Files
 
-These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database.
+These files are bundled together into the DABS Submission and the data included within the submissions get stored in the Broker database. For examples of what these submissions look like, they are published submissions available on [USASpending.gov's Agency Submission Files Page](https://files.usaspending.gov/agency_submissions/Raw%20DATA%20Act%20Files/index.html)
 
 See also:
 * [Broker](Broker)
