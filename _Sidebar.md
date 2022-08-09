@@ -37,3 +37,4 @@
 - [Management Commands](Management-Commands)
 - [Release Notes](/fedspendingtransparency/usaspending-website/wiki)
 - [Resources](Resources)
+    - [API Usage - Power Query Example](API-Usage---Power-Query-Example)
