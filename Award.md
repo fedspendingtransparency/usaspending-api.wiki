@@ -21,10 +21,10 @@ A number of fields are derived. Below is a table describing the values stored in
 | data_source | "USA" or "DBR" | Info | USAspending ETL |
 | type | The latest transaction's award type | Source | Broker |
 | type_description | The latest transaction's award type description | Source | Broker |
-| piid | The first transaction's piid (procurement) | Source | Broker |
-| parent_award_piid | The first transaction's parent piid (procurement) | Source | Broker |
-| fain | The first transaction's fain (assistance) | Source | Broker |
-| uri | The first transaction's fain (assistance) | Source | Broker |
+| piid | The earliest transaction's piid (procurement) | Source | Broker |
+| parent_award_piid | The earliest transaction's parent piid (procurement) | Source | Broker |
+| fain | The earliest transaction's fain (assistance) | Source | Broker |
+| uri | The earliest transaction's fain (assistance) | Source | Broker |
 | total_obligation | Sum of `federal_action_obligation` from all underlying transactions | Derived | USAspending |
 | base_and_all_options_value | Sum of `base_and_all_options_value` from all underlying procurement transactions | Derived | USAspending |
 | total_subsidy_cost | Sum of `original_loan_subsidy_cost` from all underlying assistance transactions | Derived | USAspending |
@@ -40,8 +40,8 @@ A number of fields are derived. Below is a table describing the values stored in
 | subaward_count | Count of all [Sub-Awards](Sub-Award) listing this award as its Prime | Derived | USAspending ETL |
 | awarding_agency_id | FK to the [agency](Agency) table, copied from latest transaction | Postgres field | USAspending ETL |
 | funding_agency_id | FK to the [agency](Agency) table, copied from latest transaction | Postgres field | USAspending ETL |
-| earliest_transaction_id | FK to the `transaction_normalized` table, copied from earliest transaction | Postgres field | USAspending ETL |
-| latest_transaction_id | FK to the `transaction_normalized` table, copied from latest transaction | Postgres field | USAspending ETL |
+| earliest_transaction_id | FK to the `transaction_normalized` table, copied from earliest transaction. An explanation for the calculation of this field can be found [here.](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/etl/earliest_latest_transaction.md)  | Postgres field | USAspending ETL |
+| latest_transaction_id | FK to the `transaction_normalized` table, copied from latest transaction. An explanation for the calculation of this field can be found [here.](https://github.com/fedspendingtransparency/usaspending-api/blob/qat/usaspending_api/etl/earliest_latest_transaction.md) | Postgres field | USAspending ETL |
 | place_of_performance_id | FK to the `references_location` table, copied from latest transaction | Postgres field | USAspending ETL |
 | recipient_id | FK to the `legal_entity` table, copied from latest transaction | Postgres field | USAspending ETL |
 | category | A group containing several different award types | Derived | USAspending ETL |
@@ -52,13 +52,13 @@ A number of fields are derived. Below is a table describing the values stored in
 | base_exercised_options_val | Sum of `base_exercised_options_val` from all underlying transactions | Derived | USAspending |
 | fpds_agency_id | Latest transactions' `agency_id` (Procurement) | Source | Broker |
 | fpds_parent_agency_id | Latest transactions' `referenced_idv_agency_iden` (Procurement) | Source | Broker |
-| officer_1_amount | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_1_name | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_2_amount | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_2_name | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_3_amount | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_3_name | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_4_amount | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_4_name | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_5_amount | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
-| officer_5_name | Executive Compensation data from the "most recent transaction with populated EC values" | Derived | USAspending |
+| officer_1_amount | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_1_name | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_2_amount | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_2_name | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_3_amount | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_3_name | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_4_amount | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_4_name | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_5_amount | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
+| officer_5_name | Executive Compensation data from the "latest transaction with populated EC values" | Derived | USAspending |
