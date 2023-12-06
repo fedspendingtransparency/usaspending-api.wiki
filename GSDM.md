@@ -1,9 +1,9 @@
-The **DATA Act Information Model Schema (DAIMS)** is the protocol agencies have to use to publish their data onto [USASpending](USASpending) via [Broker](Broker) submissions to ensure the data is accurate as possible. It acts as both a concise way of representing agency data through submissions while being also a highly enforced checklist of rules the data must follow in order to be accurate. 
+The **Governmentwide Spending Data Model (GSDM)** (previously the Data Act Information Model Schema (DAIMS))is the protocol agencies have to use to publish their data onto [USASpending](USASpending) via [Broker](Broker) submissions to ensure the data is accurate as possible. It acts as both a concise way of representing agency data through submissions while being also a highly enforced checklist of rules the data must follow in order to be accurate. 
 
 DAIMS standardizes data elements to link multiple domains across the federal enterprise so the data can be used to support better decision-making. It includes artifacts that provide technical guidance for federal agencies about what data to report to Treasury, including the authoritative sources of the data elements and the submission format.
 
-_For complete information on DAIMS, see the [official DAIMS page](https://fiscal.treasury.gov/data-transparency/DAIMS-current.html). It includes:_
-- the current DAIMS version and release notes, and release schedule
+_For complete information on GSDM, see the [official DAIMS page](https://fiscal.treasury.gov/data-transparency/DAIMS-current.html). It includes:_
+- the current GSDM version and release notes, and release schedule
 - Agency reporting guidance, including 
     - the Reporting Submission Specification (RSS): specs for agency-submitted [File A](Appropriations-(File-A)), [File B](Object-Class,-Program-Activity-(File-B)), [File C](Award-Financial-(File-C)), and [FABS](FABS).
     - Interface Definition Document (IDD): definitions for generated [File D1](Contracts-(FPDS)-(D1)), [File D2](Assistance-(FABS)-(D2)), [File E](Executive-Compensation-(File-E)), and [File F](Subawards-(File-F))
