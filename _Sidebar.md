@@ -7,7 +7,7 @@
             - [Submission Loader](Submission-Loader)
         - [USASpending](USASpending)
     - Applications
-        - [Data Broker](Data Broker)
+        - [Data Broker](Data-Broker)
             - [DABS](DABS)
             - [FABS](FABS)
         - [USASpending](USASpending)
