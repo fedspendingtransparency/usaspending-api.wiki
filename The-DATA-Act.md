@@ -1,7 +1,7 @@
 The Digital Accountability and Transparency Act (DATA Act) is the law establishing federal standards for financial data and a new reporting process for agencies to improve data quality, transparency, and accountability
 
 # History
-The DATA Act became Public Law 113-101 on May 9, 2014.
+The DATA Act was signed into Public Law 113-101 on May 9, 2014.
 * [Congress.gov Bill](https://www.congress.gov/bill/113th-congress/senate-bill/994)
 * [Public Law 113-101 PDF](https://www.congress.gov/113/plaws/publ101/PLAW-113publ101.pdf)
 
