@@ -6,7 +6,5 @@ Remember that while we strive to keep this wiki as accurate as possible, this is
 
 For a brief introduction of how it all works, visit the [Data Sources](https://www.usaspending.gov/data-sources) page to get a primer on all the domain knowledge. 
 
-## Topics:
-* [The DATA Act](The-DATA-Act)
-* [Data](Data)
+See the glossary in the right sidebar to dive into each topic. 
 
