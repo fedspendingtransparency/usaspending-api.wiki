@@ -10,7 +10,3 @@ For a brief introduction of how it all works, visit the [Data Sources](https://w
 * [The DATA Act](The-DATA-Act)
 * [Data](Data)
 
-
-## FAQS:
-
-
