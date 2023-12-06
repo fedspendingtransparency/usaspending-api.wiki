@@ -3,8 +3,7 @@
 [USAspending.gov](https://www.usaspending.gov) is the official source for spending data for the U.S. Government, per [the DATA Act of 2014](The-DATA-Act). Its mission is to show the American public what the federal government spends every year and how it spends the money.
 
 This wiki aims to serve as a guide for navigating around the purpose, domain knowledge, and current configuration of all things related to the DATA Act, the Data Broker, and USASpending.gov.
-* To get a deeper understanding of our mission, check out our [about page](https://www.usaspending.gov/#/about).
-* To get a basic primer on all the domain knowledge, visit the [Data Sources](https://www.usaspending.gov/data-sources) page and then refer back to this wiki for more details.
+* To get a deeper understanding of our mission and a basic primer on all the domain knowledge, visit the [Data Sources](https://www.usaspending.gov/data-sources) page. If you have any further questions on domain knowledge, visit the [Federal Spending Guide](https://www.usaspending.gov/federal-spending-guide). Finally, you can always refer back to this wiki for more details.
 * If you are interesting in contributing, start with our [readme](/fedspendingtransparency/usaspending-api/blob/dev/README.md) and [contributing](/fedspendingtransparency/usaspending-api/blob/dev/CONTRIBUTING.md) files.
 * To see existing functionality, check out our [api page](api.usaspending.gov).
 
