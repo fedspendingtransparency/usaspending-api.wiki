@@ -12,7 +12,7 @@ _For complete information on GSDM, see the [official GSDM page](https://fiscal.t
 - sample submission files
 - conceptual diagrams for data models
 
-### See also
-* [Data Broker](Data-Broker)
-* [DABS](DABS)
-* [FABS](FABS)
+# The Realization of GSDM via the Broker
+The [Data Broker](Data-Broker) takes each new release of the GSDM and implements it into the application to store and validate the agency data correctly. 
+* [DABS](DABS): the main submission type that officially summarizes an agency's spending in a period of time. 
+* [FABS](FABS): a separate official submission service for ingesting financial assistance data
