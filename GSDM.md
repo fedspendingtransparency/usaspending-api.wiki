@@ -2,6 +2,8 @@ The **Governmentwide Spending Data Model (GSDM)** (previously the Data Act Infor
 
 GSDM standardizes data elements to link multiple domains across the federal enterprise so the data can be used to support better decision-making. It includes artifacts that provide technical guidance for federal agencies about what data to report to Treasury, including the authoritative sources of the data elements and the submission format.
 
+# What's included in each GSDM release
+
 _For complete information on GSDM, see the [official GSDM page](https://fiscal.treasury.gov/data-transparency/GSDM-current.html). It includes:_
 - the current GSDM version and release notes, and release schedule
 - Agency reporting guidance, including 
