@@ -1,7 +1,7 @@
 - [Home](/fedspendingtransparency/usaspending-api/wiki)
 - [The DATA Act](The-DATA-Act)
     - [Workflow](Data-Act-Workflow)
-        - [DAIMS](DAIMS)
+        - [GSDM](GSDM
         - [DABS](DABS)
         - [Nightly Pipeline](Nightly-Pipeline)
             - [Submission Loader](Submission-Loader)
