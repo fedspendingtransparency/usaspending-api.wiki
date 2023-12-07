@@ -8,7 +8,6 @@
         - [Nightly Pipeline](Nightly-Pipeline)
             - [Submission Loader](Submission-Loader)
         - [USASpending](USASpending)
-        - [Datalab](Datalab)
 - [Data](Data)
     - [Account Data](Account-Data) (A/B/C)
         - [GTAS/TAS](GTAS,-TAS)
