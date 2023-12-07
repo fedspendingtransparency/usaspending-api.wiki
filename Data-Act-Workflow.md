@@ -10,7 +10,6 @@ The Data Act Workflow is the management and transfer of agency data through seve
 
 ### See also
 * [Broker](Broker)
-* [DABS Submissions](DABS)
-* [DAIMS](DAIMS)
+* [GSDM](GSDM)
 * [Nightly Pipeline](Nightly-Pipeline)
 * [USASpending](USASpending)
