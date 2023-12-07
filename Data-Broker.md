@@ -4,7 +4,7 @@
 [DABS Submissions](DABS) are the main submissions in compliance with [The Data Act](The-Data-Act) that include all various agency spending data for a period of time. DABS submissions are time-sensitive according to a schedule set out by the DABS FY reporting schedule and must be published before the current period ends. DABS submissions must also be certified by select members of an agency authorizing the data is complete and accurate as possible.
 
 # FABS Submissions
-[FABS Submissions](FABS) include an agency's financial assistance data that will be used to populate the agency's DABS submission D2 files. These submissions are not time-sensitive and can be used to add/modify/remove an agency's transactions at any point in time.
+[FABS Submissions](FABS) include an agency's financial assistance data that will be used to populate the agency's DABS submission D2 files. These submissions are not time-sensitive and can be used to add/modify/remove an agency's transactions at any point in time. Upon publishing FABS submissions, the Data Broker also derives any additional fields the agency doesn't provide using the external data.
 
 # Validator
 Both functions of the Broker go through similar processes of uploading, validating, publishing, and certifying their data before it reaches [USASpending](USASpending). With each, the Broker enforces validations laid out by [GSDM](GSDM) to ensure the data is accurate.
