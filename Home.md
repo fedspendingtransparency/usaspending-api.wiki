@@ -9,5 +9,5 @@ This wiki aims to serve as a guide for navigating around the purpose, domain kno
 
 Remember that while we strive to keep this wiki as accurate as possible, this is documentation written by and for developers, not accountants. Nothing provided here should be taken as a substitute for official documentation of technical or legal concepts. The purpose of this wiki is to provide guidance about how our application works, with more authoritative sources provided for either the tools we use or data we handle whenever appropriate.
 
-See the glossary in the right sidebar to dive into each topic, suggesting to start with the [DATA Act](DATA-Act).
+See the glossary in the right sidebar to dive into each topic, suggesting to start with the [DATA Act](The-DATA-Act).
 
