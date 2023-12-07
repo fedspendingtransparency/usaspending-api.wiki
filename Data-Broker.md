@@ -17,7 +17,6 @@ In part with the validation rules and data dictionaries set out by the GSDM, the
 # File Generation
 As the Data Broker becomes more and more advanced over time, it also has been working to streamline the agency submission workflow by utilizing the external resources to automatically populate the files necessary for a DABS submission. These include:
 * File A (based on GTAS/SF133 data)
-* File B (in development)
 * File D1 (based on FPDS data)
 * File D2 (based on FABS data)
 * File E (based on SAM data)
