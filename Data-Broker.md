@@ -12,11 +12,17 @@ Both functions of the Broker go through similar processes of uploading, validati
 Each validation rule of the GSDM is stored in the Data Broker via [SQL rules](https://github.com/fedspendingtransparency/data-act-broker-backend/blob/master/dataactvalidator/config/sqlrules/sqlRules.csv) that run against the incoming data. Some rules may be fatal (preventing an agency to publish its data) or warnings (flagged but still publishable). These rules are meticulously crafted in the GSDM to help agency users pinpoint any possible discrepancy in their data. 
 
 # External Loaders
-In part with the validation rules and data dictionaries set out by the GSDM, the Data Broker also has a crucial element to it of extracting the other various official data sources that can be used to validate or derive fields and files for agency users.
+In part with the validation rules and data dictionaries set out by the GSDM, the Data Broker also has a crucial element to it of extracting the other various official data sources that can be used to validate or derive fields and files for agency users. These loaders include:
+* GTAS, TAS
+* SAM data
+* FSRS data
+* FPDS data
+* Location data
+* Agency structure and Office data
 
 # File Generation
 As the Data Broker becomes more and more advanced over time, it also has been working to streamline the agency submission workflow by utilizing the external resources to automatically populate the files necessary for a DABS submission. These include:
-* File A (based on GTAS/SF133 data)
+* File A (based on TAS/GTAS data)
 * File D1 (based on FPDS data)
 * File D2 (based on FABS data)
 * File E (based on SAM data)
